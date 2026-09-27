@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Okuricart 0.4.0\n"
+"Project-Id-Version: Okuricart 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/okuricart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-26T12:22:06+00:00\n"
+"POT-Creation-Date: 2026-09-27T11:04:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: okuricart\n"
@@ -23,321 +23,468 @@ msgstr ""
 
 #. Description of the plugin
 #: okuricart.php
-msgid "日本のギフト・食品ECのための、壊れず・美しく・設定がラクな日本式チェックアウト（フリガナ・郵便番号→住所自動入力・全国郵便番号データ取込・入力記憶・送料無料バー・のし受付・配達希望日/時間帯）をWooCommerceに追加します。"
+msgid "日本のギフト・食品ECのための、壊れず・美しく・設定がラクな日本式チェックアウト（フリガナ・郵便番号→住所自動入力・全国郵便番号データ取込・入力記憶・送料無料バー・のし受付・配達希望日/時間帯・特商法表記）をWooCommerceに追加します。"
 msgstr ""
 
 #: includes/Admin/class-postal-import-job.php:113
+#: includes/Legal/class-legal-pages.php:85
 msgid "権限がありません。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:66
+#: includes/Admin/class-settings-page.php:70
 msgid "未実行"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:67
+#: includes/Admin/class-settings-page.php:71
 msgid "実行待ち"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:68
+#: includes/Admin/class-settings-page.php:72
 msgid "取り込み中…"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:69
+#: includes/Admin/class-settings-page.php:73
 msgid "完了"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:70
+#: includes/Admin/class-settings-page.php:74
 msgid "エラー"
 msgstr ""
 
 #. translators: %s: 取り込み済みの件数。
-#: includes/Admin/class-settings-page.php:76
+#: includes/Admin/class-settings-page.php:80
 #, php-format
 msgid "現在の取り込み件数: %s 件"
 msgstr ""
 
 #. translators: %s: 取り込み状態のラベル。
-#: includes/Admin/class-settings-page.php:81
+#: includes/Admin/class-settings-page.php:85
 #, php-format
 msgid "状態: %s"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:89
+#: includes/Admin/class-settings-page.php:93
 msgid "全国データの取り込み"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:92
+#: includes/Admin/class-settings-page.php:96
 msgid "取り込みを開始しました。バックグラウンドで実行されます。数分後にこのページを再読み込みして状態をご確認ください。"
 msgstr ""
 
 #. translators: %s: 最終取り込み日時。
-#: includes/Admin/class-settings-page.php:101
+#: includes/Admin/class-settings-page.php:105
 #, php-format
 msgid "最終取り込み: %s"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:116
+#: includes/Admin/class-settings-page.php:120
 msgid "全国データを取り込む"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:118
+#: includes/Admin/class-settings-page.php:122
 msgid "日本郵便の全国郵便番号データ（約12万件）をダウンロードして取り込みます。バックグラウンドで実行され、取り込み中も既存データ＋外部APIで補完は続きます。取り込み後は「外部APIでの補完」をOFFにできます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:138
-#: includes/Admin/class-settings-page.php:140
+#: includes/Admin/class-settings-page.php:142
+#: includes/Admin/class-settings-page.php:144
 msgid "全般"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:153
+#: includes/Admin/class-settings-page.php:158
+msgid "特商法ページ"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:161
+msgid "「特定商取引法に基づく表記」ページを用意しました。内容は上のフォームの値が反映されます。"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:165
+msgid "現在のページ:"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:173
+msgid "ページを再表示（公開）する"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:173
+msgid "特商法ページを作成する"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:176
+msgid "ショートコード [okuricart_tokushoho] を任意の固定ページに貼っても表示できます。ページの内容は常に上のフォームの入力を反映します。"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:190
 msgid "月曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:154
+#: includes/Admin/class-settings-page.php:191
 msgid "火曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:155
+#: includes/Admin/class-settings-page.php:192
 msgid "水曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:156
+#: includes/Admin/class-settings-page.php:193
 msgid "木曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:157
+#: includes/Admin/class-settings-page.php:194
 msgid "金曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:158
+#: includes/Admin/class-settings-page.php:195
 msgid "土曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:159
+#: includes/Admin/class-settings-page.php:196
 msgid "日曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:172
+#: includes/Admin/class-settings-page.php:209
 msgid "Okuricart Pro の詳細を見る"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:179
+#: includes/Admin/class-settings-page.php:216
 msgid "Okuricart Pro（有料版）"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:180
+#: includes/Admin/class-settings-page.php:217
 msgid "送料エンジン（運賃表・リードタイム・配達日時指定）、送り状CSV（ヤマトB2クラウド等）、決済ブリッジ（KOMOJU／Amazon Pay）、のしフル機能、複数配送先、帳票、リピート注文は、別プラグイン「Okuricart Pro」で提供します。無料版はこのまま全機能を使えます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:199
+#: includes/Admin/class-settings-page.php:236
 msgid "郵便番号→住所 自動入力"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:204
+#: includes/Admin/class-settings-page.php:241
 msgid "自動入力"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:205
+#: includes/Admin/class-settings-page.php:242
 msgid "郵便番号の入力から都道府県・市区町村・町域を自動入力する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:211
+#: includes/Admin/class-settings-page.php:248
 msgid "外部APIでの補完"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:212
+#: includes/Admin/class-settings-page.php:249
 msgid "サイト内の郵便番号データに見つからない場合、zipcloud（外部サービス）に問い合わせる"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:213
+#: includes/Admin/class-settings-page.php:250
 msgid "有効にすると、入力された郵便番号（7桁の数字のみ）が zipcloud に送信されます。日本郵便の全国データを取り込み済みなら無効にできます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:219
+#: includes/Admin/class-settings-page.php:256
 msgid "CDN／プロキシ配下"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:220
+#: includes/Admin/class-settings-page.php:257
 msgid "CDN／リバースプロキシ（Cloudflare 等）の配下で運用している"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:221
+#: includes/Admin/class-settings-page.php:258
 msgid "外部API（zipcloud）補完の回数制限に使う訪問者の判別を、サーバのIPではなく CF-Connecting-IP／X-Forwarded-For の値で行います。CDN配下では全訪問者が同じIPに見え、補完が途中で止まることがあるため、その場合にONにしてください。信頼できるプロキシ構成でのみ有効化してください（ヘッダは偽装され得ます）。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:231
+#: includes/Admin/class-settings-page.php:268
 msgid "月次自動更新"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:232
+#: includes/Admin/class-settings-page.php:269
 msgid "全国データを毎月自動で再取り込みする"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:233
+#: includes/Admin/class-settings-page.php:270
 msgid "日本郵便が毎月更新する全国データを、月次のバックグラウンドジョブで自動的に取り込み直します。手動で「全国データを取り込む」ボタンを押すこともできます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:244
-#: includes/Admin/class-settings-page.php:250
+#: includes/Admin/class-settings-page.php:281
+#: includes/Admin/class-settings-page.php:287
 msgid "入力記憶"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:245
+#: includes/Admin/class-settings-page.php:282
 msgid "お客様が同意した場合のみ、お名前・住所・電話番号をその端末のブラウザに保存し、次回の入力を省略します。同意チェックボックスは常に未チェックで表示されます（変更不可）。決済情報は保存しません。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:251
+#: includes/Admin/class-settings-page.php:288
 msgid "チェックアウトに「この端末に入力内容を記憶する」を表示する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:257
+#: includes/Admin/class-settings-page.php:294
 msgid "保存期間（日）"
 msgstr ""
 
 #. translators: 1: minimum days, 2: maximum days.
-#: includes/Admin/class-settings-page.php:259
+#: includes/Admin/class-settings-page.php:296
 #, php-format
 msgid "%1$d〜%2$d日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:276
+#: includes/Admin/class-settings-page.php:313
 #: includes/Checkout/class-furigana-fields.php:469
 msgid "フリガナ"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:281
+#: includes/Admin/class-settings-page.php:318
 msgid "フリガナ欄"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:282
+#: includes/Admin/class-settings-page.php:319
 msgid "チェックアウトにフリガナ欄（セイ・メイ）を表示する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:283
+#: includes/Admin/class-settings-page.php:320
 msgid "他のプラグイン（Japanized for WooCommerce 等）が既にフリガナ欄を追加している場合は、欄の二重表示を避けるためにOFFにできます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:289
+#: includes/Admin/class-settings-page.php:326
 msgid "必須入力"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:290
+#: includes/Admin/class-settings-page.php:327
 msgid "セイ・メイ（フリガナ）を必須項目にする"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:296
+#: includes/Admin/class-settings-page.php:333
 msgid "自動生成"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:297
+#: includes/Admin/class-settings-page.php:334
 msgid "氏名（漢字）の入力に合わせてフリガナを自動で入力する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:298
+#: includes/Admin/class-settings-page.php:335
 msgid "お客様が漢字の氏名を入力する際の読み（IME変換前のかな）からフリガナ欄を自動入力します。お客様はフリガナを手で修正できます。スマートフォンの予測変換では読みが不完全になることがあるため、自動入力後は確認を促す表示を出します。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:309
+#: includes/Admin/class-settings-page.php:346
 msgid "送料無料バー"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:314
+#: includes/Admin/class-settings-page.php:351
 msgid "表示"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:315
+#: includes/Admin/class-settings-page.php:352
 msgid "カート・チェックアウトに「あと ¥○ で送料無料」を表示する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:316
+#: includes/Admin/class-settings-page.php:353
 msgid "しきい値は WooCommerce の配送ゾーンの「送料無料」メソッドの最小注文金額を使います。送料無料メソッドが無いゾーンでは何も表示されません。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:327
+#: includes/Admin/class-settings-page.php:364
 msgid "のし受付"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:332
+#: includes/Admin/class-settings-page.php:369
 msgid "のし欄"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:333
+#: includes/Admin/class-settings-page.php:370
 msgid "チェックアウトに「のしを希望する」と「のしのご希望（表書き・名入れなど）」を表示する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:334
+#: includes/Admin/class-settings-page.php:371
 msgid "ギフト用途でない店舗はOFFにできます。OFFにしても、過去の注文に保存されたのしの希望は管理画面・メール・注文詳細に表示されます。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:345
+#: includes/Admin/class-settings-page.php:382
 msgid "配達希望日・時間帯"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:346
+#: includes/Admin/class-settings-page.php:383
 msgid "チェックアウトで、お客様が配達希望日と時間帯を選べるようにします。選べる日付は下の設定（受付までの日数・選択できる期間・定休日）から自動で作られ、休業日は選択肢に出ません。発地→着地のリードタイム表から「最短お届け日」を自動算出する高度な指定は Okuricart Pro（有料版）で提供します。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:351
+#: includes/Admin/class-settings-page.php:388
 msgid "配達希望日・時間帯欄"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:352
+#: includes/Admin/class-settings-page.php:389
 msgid "チェックアウトに「配達希望日」と「配達希望時間帯」を表示する"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:358
+#: includes/Admin/class-settings-page.php:395
 msgid "受付までの日数"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:359
+#: includes/Admin/class-settings-page.php:396
 msgid "今日から何日後を最初に選べるようにするか（例: 2 なら明後日から）"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:371
+#: includes/Admin/class-settings-page.php:408
 msgid "選択できる期間（日）"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:372
+#: includes/Admin/class-settings-page.php:409
 msgid "受付開始日から何日先まで選べるようにするか"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:385
+#: includes/Admin/class-settings-page.php:422
 msgid "定休の曜日"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:386
+#: includes/Admin/class-settings-page.php:423
 msgid "選んだ曜日は配達希望日に出しません"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:393
+#: includes/Admin/class-settings-page.php:430
 msgid "店休日（個別指定）"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:394
+#: includes/Admin/class-settings-page.php:431
 msgid "1行に1日、YYYY-MM-DD 形式で入力します（例: 2026-12-31）。年末年始・臨時休業などをここで除外します。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:402
+#: includes/Admin/class-settings-page.php:439
 msgid "時間帯の候補"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:403
+#: includes/Admin/class-settings-page.php:440
 msgid "1行に1件。空にすると時間帯の欄を表示しません。"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:415
+#: includes/Admin/class-settings-page.php:452
+msgid "特定商取引法に基づく表記・法定ページ"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:453
+msgid "日本の通信販売で必要な「特定商取引法に基づく表記」を、下記の入力から生成します。※本機能は法的助言ではありません。記載内容が自店の実態・最新の法令に合っているかは、店舗ご自身（必要に応じて専門家）でご確認ください。返品規約やプライバシーポリシーの本文は自動生成しません。"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:458
+#: includes/Admin/class-settings.php:261
+msgid "販売事業者名"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:459
+msgid "正式名称または屋号"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:465
+#: includes/Admin/class-settings.php:262
+msgid "運営統括責任者"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:471
+#: includes/Admin/class-settings.php:263
+msgid "所在地"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:472
+msgid "郵便番号・住所（番地まで）"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:478
+#: includes/Admin/class-settings.php:264
+msgid "電話番号"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:479
+msgid "確実につながる番号"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:485
+msgid "電話受付時間"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:486
+msgid "例: 平日 10:00〜17:00（任意）"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:492
+#: includes/Admin/class-settings.php:265
+msgid "メールアドレス"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:498
+#: includes/Admin/class-settings.php:266
+msgid "販売価格"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:505
+#: includes/Admin/class-settings.php:267
+msgid "商品代金以外の必要料金"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:506
+msgid "送料・消費税・代引き手数料など"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:512
+#: includes/Admin/class-settings.php:268
+msgid "お支払い方法"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:518
+#: includes/Admin/class-settings.php:269
+msgid "お支払い時期"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:524
+#: includes/Admin/class-settings.php:270
+msgid "商品のお届け時期"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:530
+#: includes/Admin/class-settings.php:271
+#: includes/Legal/class-legal-pages.php:179
+msgid "返品・キャンセルについて"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:531
+msgid "返品の可否・条件・送料負担など（最終確認画面の法定表示にも使われます）"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:537
+msgid "その他（任意）"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:547
+msgid "最終確認画面の法定表示"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:548
+msgid "注文確定前に、返品・キャンセルの確認と特商法ページへのリンクを表示する"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:549
+msgid "2022年の改正特定商取引法では、最終確認画面で申込みの撤回・解除（返品・キャンセル）に関する事項の表示が求められます。数量・金額・支払時期/方法・お届け時期は WooCommerce の注文内容で表示されます。上の特商法情報を入力してから有効にしてください。"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:555
+msgid "最終確認の表示文"
+msgstr ""
+
+#: includes/Admin/class-settings-page.php:567
 msgid "データ"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:420
+#: includes/Admin/class-settings-page.php:572
 msgid "アンインストール時"
 msgstr ""
 
-#: includes/Admin/class-settings-page.php:421
+#: includes/Admin/class-settings-page.php:573
 msgid "プラグイン削除時に Okuricart のデータ（郵便番号データ・配送先データ・設定）を削除する"
 msgstr ""
 
-#: includes/bootstrap.php:60
+#: includes/Admin/class-settings.php:272
+msgid "その他"
+msgstr ""
+
+#. translators: 1: phone number, 2: business hours.
+#: includes/Admin/class-settings.php:296
+#, php-format
+msgid "%1$s（受付時間: %2$s）"
+msgstr ""
+
+#: includes/bootstrap.php:62
 msgid "設定"
 msgstr ""
 
@@ -464,6 +611,10 @@ msgstr ""
 
 #: includes/Checkout/class-postal-code-importer.php:282
 msgid "テーブルの入れ替えに失敗しました。"
+msgstr ""
+
+#: includes/Legal/class-legal-pages.php:185
+msgid "特定商取引法に基づく表記"
 msgstr ""
 
 #: includes/Noshi/class-noshi-request-fields.php:104

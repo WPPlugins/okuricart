@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -23,6 +23,7 @@ Okuricart extends WooCommerce for Japanese online stores (especially gift and fo
 * Free-shipping bar ("あと¥○で送料無料" / "¥X more for free shipping") on the cart and checkout, using the free shipping threshold already set in your WooCommerce shipping zones
 * Noshi (gift label) request at checkout: a "のしを希望する" checkbox and a free-text field for the label wording, shown on the order screen, emails and order details
 * Delivery date and time slot request at checkout: the customer picks from dates built from your settings (lead time, selectable window, closed weekdays and specific closed dates), so holidays never appear as options
+* Legal notice helper for Japan: build a "Specified Commercial Transactions Act (特定商取引法に基づく表記)" page from your details via the [okuricart_tokushoho] shortcode, and show the required pre-order confirmation notice (returns/cancellation) at checkout
 * Block checkout (Cart & Checkout Blocks) and classic (shortcode) checkout support, HPOS compatible
 
 The premium version (sold separately) will add a shipping rate engine (carrier rates and estimated delivery dates), full noshi support (wording/mizuhiki rules, vertical preview, per-line labels), multiple shipping destinations, invoice documents, and repeat ordering.
@@ -31,7 +32,7 @@ The premium version (sold separately) will add a shipping rate engine (carrier r
 
 1. Install and activate the plugin (WooCommerce is required).
 2. The Japanese-style fields work on both the block (Cart & Checkout Blocks) and the classic (shortcode) checkout.
-3. Configure postal code autofill (including the nationwide data import), input memory, furigana, the free-shipping bar, noshi requests, delivery date/time, and data removal under WooCommerce > Settings > Okuricart.
+3. Configure postal code autofill (including the nationwide data import), input memory, furigana, the free-shipping bar, noshi requests, delivery date/time, the Specified Commercial Transactions Act notice, and data removal under WooCommerce > Settings > Okuricart.
 
 == Frequently Asked Questions ==
 
@@ -92,6 +93,11 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.5.0 =
+* New: Specified Commercial Transactions Act (特定商取引法に基づく表記) helper. Enter your business details under WooCommerce > Settings > Okuricart and the [okuricart_tokushoho] shortcode renders them as a table (a one-click button also creates a page containing it). The page always reflects your current settings.
+* New: pre-order confirmation notice at checkout (block and classic), for the 2022 amended Act. Before placing the order it shows the returns/cancellation terms and a link to the notice page. It is off by default and only appears once your details are filled in.
+* Note: this feature is not legal advice and does not auto-generate the body of a return policy or privacy policy — it presents the details you enter, which you should confirm yourself.
+
 = 0.4.0 =
 * New: delivery date and time slot request at checkout (block and classic). Selectable dates are built from your settings — lead time, selectable window, closed weekdays and specific closed dates (holidays) — so closed days never appear as options. Shown on the admin order screen, order emails, order details and the Analytics order export.
 * Improved: the noshi request now appears as columns in the Analytics > Orders export, and noshi in order emails is rendered through WooCommerce's own order-meta styling.
@@ -108,6 +114,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.5.0 =
+Adds a Specified Commercial Transactions Act (特定商取引法に基づく表記) page helper and an optional pre-order confirmation notice at checkout. No data migration is needed; the checkout notice is off by default.
 
 = 0.4.0 =
 Adds a delivery date/time request at checkout with holiday (closed-day) settings. No data migration is needed; the feature is on by default and can be turned off under WooCommerce > Settings > Okuricart.

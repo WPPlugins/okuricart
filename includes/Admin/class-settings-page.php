@@ -48,6 +48,10 @@ class Settings_Page extends \WC_Settings_Page {
 		add_action( 'woocommerce_admin_field_okuricart_postal_import', array( $this, 'render_postal_import_ui' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_okuricart_postal_import_ui', '__return_null' );
 
+		// 特商法ページの生成ボタン（F-4）。表示専用のため保存対象にしない。
+		add_action( 'woocommerce_admin_field_okuricart_tokushoho_generate', array( $this, 'render_tokushoho_ui' ) );
+		add_filter( 'woocommerce_admin_settings_sanitize_option_okuricart_tokushoho_ui', '__return_null' );
+
 		parent::__construct();
 	}
 
@@ -140,6 +144,39 @@ class Settings_Page extends \WC_Settings_Page {
 			$sections = array( '' => __( '全般', 'okuricart' ) ) + $sections;
 		}
 		return $sections;
+	}
+
+	/**
+	 * 「特定商取引法に基づく表記」ページの生成ボタンと現在の状態を描画する（F-4 カスタムフィールド）。
+	 * 保存対象の値は持たず、表示とページ生成（admin-post + nonce + manage_woocommerce）のみ。
+	 */
+	public function render_tokushoho_ui() {
+		$url   = \Okuricart\Legal\Legal_Pages::tokushoho_url();
+		$saved = isset( $_GET['okuricart_tokushoho_saved'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 表示用フラグ（状態変更なし）。
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php esc_html_e( '特商法ページ', 'okuricart' ); ?></th>
+			<td class="forminp">
+				<?php if ( $saved ) : ?>
+					<div class="notice notice-success inline"><p><?php esc_html_e( '「特定商取引法に基づく表記」ページを用意しました。内容は上のフォームの値が反映されます。', 'okuricart' ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( '' !== $url ) : ?>
+					<p>
+						<?php esc_html_e( '現在のページ:', 'okuricart' ); ?>
+						<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $url ); ?></a>
+					</p>
+				<?php endif; ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="<?php echo esc_attr( \Okuricart\Legal\Legal_Pages::ADMIN_POST_ACTION ); ?>">
+					<?php wp_nonce_field( \Okuricart\Legal\Legal_Pages::ADMIN_POST_ACTION ); ?>
+					<button type="submit" class="button">
+						<?php echo '' !== $url ? esc_html__( 'ページを再表示（公開）する', 'okuricart' ) : esc_html__( '特商法ページを作成する', 'okuricart' ); ?>
+					</button>
+				</form>
+				<p class="description"><?php esc_html_e( 'ショートコード [okuricart_tokushoho] を任意の固定ページに貼っても表示できます。ページの内容は常に上のフォームの入力を反映します。', 'okuricart' ); ?></p>
+			</td>
+		</tr>
+		<?php
 	}
 
 	/**
@@ -406,6 +443,121 @@ class Settings_Page extends \WC_Settings_Page {
 			),
 			array(
 				'id'   => 'okuricart_delivery',
+				'type' => 'sectionend',
+			),
+
+			array(
+				'id'    => 'okuricart_legal',
+				'type'  => 'title',
+				'title' => __( '特定商取引法に基づく表記・法定ページ', 'okuricart' ),
+				'desc'  => __( '日本の通信販売で必要な「特定商取引法に基づく表記」を、下記の入力から生成します。※本機能は法的助言ではありません。記載内容が自店の実態・最新の法令に合っているかは、店舗ご自身（必要に応じて専門家）でご確認ください。返品規約やプライバシーポリシーの本文は自動生成しません。', 'okuricart' ),
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_NAME,
+				'type'  => 'text',
+				'title' => __( '販売事業者名', 'okuricart' ),
+				'desc'  => __( '正式名称または屋号', 'okuricart' ),
+				'css'   => 'min-width: 320px;',
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_MANAGER,
+				'type'  => 'text',
+				'title' => __( '運営統括責任者', 'okuricart' ),
+				'css'   => 'min-width: 320px;',
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_ADDRESS,
+				'type'  => 'textarea',
+				'title' => __( '所在地', 'okuricart' ),
+				'desc'  => __( '郵便番号・住所（番地まで）', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_PHONE,
+				'type'  => 'text',
+				'title' => __( '電話番号', 'okuricart' ),
+				'desc'  => __( '確実につながる番号', 'okuricart' ),
+				'css'   => 'min-width: 320px;',
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_HOURS,
+				'type'  => 'text',
+				'title' => __( '電話受付時間', 'okuricart' ),
+				'desc'  => __( '例: 平日 10:00〜17:00（任意）', 'okuricart' ),
+				'css'   => 'min-width: 320px;',
+			),
+			array(
+				'id'    => Settings::LEGAL_SELLER_EMAIL,
+				'type'  => 'text',
+				'title' => __( 'メールアドレス', 'okuricart' ),
+				'css'   => 'min-width: 320px;',
+			),
+			array(
+				'id'      => Settings::LEGAL_PRICE,
+				'type'    => 'textarea',
+				'title'   => __( '販売価格', 'okuricart' ),
+				'default' => Settings::LEGAL_PRICE_DEFAULT,
+				'css'     => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_EXTRA_FEES,
+				'type'  => 'textarea',
+				'title' => __( '商品代金以外の必要料金', 'okuricart' ),
+				'desc'  => __( '送料・消費税・代引き手数料など', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_PAYMENT_METHODS,
+				'type'  => 'textarea',
+				'title' => __( 'お支払い方法', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_PAYMENT_TIMING,
+				'type'  => 'textarea',
+				'title' => __( 'お支払い時期', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_DELIVERY_TIMING,
+				'type'  => 'textarea',
+				'title' => __( '商品のお届け時期', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_RETURNS,
+				'type'  => 'textarea',
+				'title' => __( '返品・キャンセルについて', 'okuricart' ),
+				'desc'  => __( '返品の可否・条件・送料負担など（最終確認画面の法定表示にも使われます）', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 6em;',
+			),
+			array(
+				'id'    => Settings::LEGAL_EXTRA,
+				'type'  => 'textarea',
+				'title' => __( 'その他（任意）', 'okuricart' ),
+				'css'   => 'min-width: 320px; height: 4em;',
+			),
+			array(
+				'id'   => 'okuricart_tokushoho_ui',
+				'type' => 'okuricart_tokushoho_generate',
+			),
+			array(
+				'id'       => Settings::LEGAL_NOTICE_ENABLED,
+				'type'     => 'checkbox',
+				'title'    => __( '最終確認画面の法定表示', 'okuricart' ),
+				'desc'     => __( '注文確定前に、返品・キャンセルの確認と特商法ページへのリンクを表示する', 'okuricart' ),
+				'desc_tip' => __( '2022年の改正特定商取引法では、最終確認画面で申込みの撤回・解除（返品・キャンセル）に関する事項の表示が求められます。数量・金額・支払時期/方法・お届け時期は WooCommerce の注文内容で表示されます。上の特商法情報を入力してから有効にしてください。', 'okuricart' ),
+				'default'  => $defaults[ Settings::LEGAL_NOTICE_ENABLED ],
+			),
+			array(
+				'id'      => Settings::LEGAL_NOTICE_TEXT,
+				'type'    => 'textarea',
+				'title'   => __( '最終確認の表示文', 'okuricart' ),
+				'default' => Settings::LEGAL_NOTICE_DEFAULT,
+				'css'     => 'min-width: 320px; height: 5em;',
+			),
+			array(
+				'id'   => 'okuricart_legal',
 				'type' => 'sectionend',
 			),
 

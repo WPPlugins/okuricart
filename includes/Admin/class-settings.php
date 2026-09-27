@@ -34,7 +34,38 @@ class Settings {
 	const DELIVERY_CLOSED_WDAY = 'okuricart_delivery_closed_weekdays';
 	const DELIVERY_CLOSED_DATE = 'okuricart_delivery_closed_dates';
 	const DELIVERY_TIME_SLOTS  = 'okuricart_delivery_time_slots';
-	const DELETE_DATA          = 'okuricart_delete_data_on_uninstall';
+
+	// 特定商取引法に基づく表記（F-4・0.5.0）。店舗が入力する項目。
+	const LEGAL_SELLER_NAME     = 'okuricart_legal_seller_name';
+	const LEGAL_SELLER_MANAGER  = 'okuricart_legal_seller_manager';
+	const LEGAL_SELLER_ADDRESS  = 'okuricart_legal_seller_address';
+	const LEGAL_SELLER_PHONE    = 'okuricart_legal_seller_phone';
+	const LEGAL_SELLER_HOURS    = 'okuricart_legal_seller_hours';
+	const LEGAL_SELLER_EMAIL    = 'okuricart_legal_seller_email';
+	const LEGAL_PRICE           = 'okuricart_legal_price';
+	const LEGAL_EXTRA_FEES      = 'okuricart_legal_extra_fees';
+	const LEGAL_PAYMENT_METHODS = 'okuricart_legal_payment_methods';
+	const LEGAL_PAYMENT_TIMING  = 'okuricart_legal_payment_timing';
+	const LEGAL_DELIVERY_TIMING = 'okuricart_legal_delivery_timing';
+	const LEGAL_RETURNS         = 'okuricart_legal_returns';
+	const LEGAL_EXTRA           = 'okuricart_legal_extra';
+	// 最終確認画面（注文確定前）の法定表示。
+	const LEGAL_NOTICE_ENABLED = 'okuricart_legal_notice_enabled';
+	const LEGAL_NOTICE_TEXT    = 'okuricart_legal_notice_text';
+	// 生成した「特定商取引法に基づく表記」ページID（利用者が編集する設定ではなく状態）。
+	const LEGAL_PAGE_ID = 'okuricart_legal_tokushoho_page_id';
+
+	const DELETE_DATA = 'okuricart_delete_data_on_uninstall';
+
+	/**
+	 * 販売価格欄の既定文（各商品ページに表示する運用が一般的）。
+	 */
+	const LEGAL_PRICE_DEFAULT = '各商品ページに税込価格で表示します。';
+
+	/**
+	 * 最終確認画面の法定表示の既定文（改正特商法の確認事項を促す）。
+	 */
+	const LEGAL_NOTICE_DEFAULT = 'ご注文内容（数量・金額・お支払いの時期と方法・お届け時期）をご確認のうえ、お申し込みください。返品・キャンセルの可否や条件は「特定商取引法に基づく表記」をご確認ください。';
 
 	/**
 	 * 入力記憶の保存期間（日）。開発計画書§5-1「TTL30〜90日」。
@@ -64,24 +95,40 @@ class Settings {
 	 */
 	public static function defaults() {
 		return array(
-			self::POSTAL_CODE_AUTOFILL => 'yes',
-			self::POSTAL_CODE_ZIPCLOUD => 'yes',
-			self::BEHIND_PROXY         => 'no',
-			self::POSTAL_MONTHLY       => 'yes',
-			self::FREE_SHIPPING_BAR    => 'yes',
-			self::NOSHI_ENABLED        => 'yes',
-			self::INPUT_MEMORY         => 'yes',
-			self::INPUT_MEMORY_TTL     => (string) self::TTL_DEFAULT,
-			self::KANA_ENABLED         => 'yes',
-			self::KANA_REQUIRED        => 'yes',
-			self::KANA_AUTO            => 'yes',
-			self::DELIVERY_ENABLED     => 'yes',
-			self::DELIVERY_LEAD_DAYS   => (string) self::DELIVERY_LEAD_DEFAULT,
-			self::DELIVERY_WINDOW_DAYS => (string) self::DELIVERY_WINDOW_DEFAULT,
-			self::DELIVERY_CLOSED_WDAY => array(),
-			self::DELIVERY_CLOSED_DATE => '',
-			self::DELIVERY_TIME_SLOTS  => self::DELIVERY_TIME_SLOTS_DEFAULT,
-			self::DELETE_DATA          => 'no',
+			self::POSTAL_CODE_AUTOFILL  => 'yes',
+			self::POSTAL_CODE_ZIPCLOUD  => 'yes',
+			self::BEHIND_PROXY          => 'no',
+			self::POSTAL_MONTHLY        => 'yes',
+			self::FREE_SHIPPING_BAR     => 'yes',
+			self::NOSHI_ENABLED         => 'yes',
+			self::INPUT_MEMORY          => 'yes',
+			self::INPUT_MEMORY_TTL      => (string) self::TTL_DEFAULT,
+			self::KANA_ENABLED          => 'yes',
+			self::KANA_REQUIRED         => 'yes',
+			self::KANA_AUTO             => 'yes',
+			self::DELIVERY_ENABLED      => 'yes',
+			self::DELIVERY_LEAD_DAYS    => (string) self::DELIVERY_LEAD_DEFAULT,
+			self::DELIVERY_WINDOW_DAYS  => (string) self::DELIVERY_WINDOW_DEFAULT,
+			self::DELIVERY_CLOSED_WDAY  => array(),
+			self::DELIVERY_CLOSED_DATE  => '',
+			self::DELIVERY_TIME_SLOTS   => self::DELIVERY_TIME_SLOTS_DEFAULT,
+			self::LEGAL_SELLER_NAME     => '',
+			self::LEGAL_SELLER_MANAGER  => '',
+			self::LEGAL_SELLER_ADDRESS  => '',
+			self::LEGAL_SELLER_PHONE    => '',
+			self::LEGAL_SELLER_HOURS    => '',
+			self::LEGAL_SELLER_EMAIL    => '',
+			self::LEGAL_PRICE           => self::LEGAL_PRICE_DEFAULT,
+			self::LEGAL_EXTRA_FEES      => '',
+			self::LEGAL_PAYMENT_METHODS => '',
+			self::LEGAL_PAYMENT_TIMING  => '',
+			self::LEGAL_DELIVERY_TIMING => '',
+			self::LEGAL_RETURNS         => '',
+			self::LEGAL_EXTRA           => '',
+			self::LEGAL_NOTICE_ENABLED  => 'no',
+			self::LEGAL_NOTICE_TEXT     => self::LEGAL_NOTICE_DEFAULT,
+			self::LEGAL_PAGE_ID         => '0',
+			self::DELETE_DATA           => 'no',
 		);
 	}
 
@@ -198,6 +245,97 @@ class Settings {
 	 */
 	public static function delivery_time_slots() {
 		return self::parse_delivery_time_slots( get_option( self::DELIVERY_TIME_SLOTS, self::DELIVERY_TIME_SLOTS_DEFAULT ) );
+	}
+
+	/* ------------------------------------------------------------------ *
+	 * 特定商取引法に基づく表記・法定ページ（F-4）
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * 特商法表記の項目（表示順）。ラベル => 保存値。空値の項目は表示側で扱う。
+	 *
+	 * @return array<string, string>
+	 */
+	public static function tokushoho_fields() {
+		$rows = array(
+			__( '販売事業者名', 'okuricart' )       => get_option( self::LEGAL_SELLER_NAME, '' ),
+			__( '運営統括責任者', 'okuricart' )      => get_option( self::LEGAL_SELLER_MANAGER, '' ),
+			__( '所在地', 'okuricart' )          => get_option( self::LEGAL_SELLER_ADDRESS, '' ),
+			__( '電話番号', 'okuricart' )         => self::join_phone_hours(),
+			__( 'メールアドレス', 'okuricart' )      => get_option( self::LEGAL_SELLER_EMAIL, '' ),
+			__( '販売価格', 'okuricart' )         => get_option( self::LEGAL_PRICE, self::LEGAL_PRICE_DEFAULT ),
+			__( '商品代金以外の必要料金', 'okuricart' )  => get_option( self::LEGAL_EXTRA_FEES, '' ),
+			__( 'お支払い方法', 'okuricart' )       => get_option( self::LEGAL_PAYMENT_METHODS, '' ),
+			__( 'お支払い時期', 'okuricart' )       => get_option( self::LEGAL_PAYMENT_TIMING, '' ),
+			__( '商品のお届け時期', 'okuricart' )     => get_option( self::LEGAL_DELIVERY_TIMING, '' ),
+			__( '返品・キャンセルについて', 'okuricart' ) => get_option( self::LEGAL_RETURNS, '' ),
+			__( 'その他', 'okuricart' )          => get_option( self::LEGAL_EXTRA, '' ),
+		);
+
+		return array_map(
+			static function ( $value ) {
+				return is_string( $value ) ? $value : '';
+			},
+			$rows
+		);
+	}
+
+	/**
+	 * 電話番号に受付時間を併記する（受付時間が入力されている場合）。
+	 */
+	private static function join_phone_hours() {
+		$phone = trim( (string) get_option( self::LEGAL_SELLER_PHONE, '' ) );
+		$hours = trim( (string) get_option( self::LEGAL_SELLER_HOURS, '' ) );
+		if ( '' === $phone ) {
+			return '';
+		}
+		if ( '' === $hours ) {
+			return $phone;
+		}
+		/* translators: 1: phone number, 2: business hours. */
+		return sprintf( __( '%1$s（受付時間: %2$s）', 'okuricart' ), $phone, $hours );
+	}
+
+	/**
+	 * 特商法表記に最低限の入力があるか（事業者名・所在地・電話のいずれか）。
+	 * 空のまま最終確認表示やページ生成を行わないための判定に使う。
+	 */
+	public static function has_tokushoho_data() {
+		foreach ( array( self::LEGAL_SELLER_NAME, self::LEGAL_SELLER_ADDRESS, self::LEGAL_SELLER_PHONE ) as $option ) {
+			if ( '' !== trim( (string) get_option( $option, '' ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * 生成済みの「特定商取引法に基づく表記」ページID（0 = 未生成）。
+	 */
+	public static function tokushoho_page_id() {
+		return (int) get_option( self::LEGAL_PAGE_ID, 0 );
+	}
+
+	/**
+	 * 最終確認画面（注文確定前）の法定表示を出すか（既定OFF＝情報入力後に有効化する運用）。
+	 */
+	public static function legal_notice_enabled() {
+		return self::is_yes( self::LEGAL_NOTICE_ENABLED );
+	}
+
+	/**
+	 * 最終確認画面の法定表示の文言。
+	 */
+	public static function legal_notice_text() {
+		$text = (string) get_option( self::LEGAL_NOTICE_TEXT, self::LEGAL_NOTICE_DEFAULT );
+		return '' === trim( $text ) ? self::LEGAL_NOTICE_DEFAULT : $text;
+	}
+
+	/**
+	 * 返品・キャンセルの記載（最終確認表示で参照）。
+	 */
+	public static function legal_returns() {
+		return (string) get_option( self::LEGAL_RETURNS, '' );
 	}
 
 	public static function delete_data_on_uninstall() {

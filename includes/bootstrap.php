@@ -22,6 +22,7 @@ require_once OKURICART_DIR . 'includes/Checkout/class-delivery-datetime-fields.p
 require_once OKURICART_DIR . 'includes/Admin/class-postal-import-job.php';
 require_once OKURICART_DIR . 'includes/Shipping/class-free-shipping-bar.php';
 require_once OKURICART_DIR . 'includes/Noshi/class-noshi-request-fields.php';
+require_once OKURICART_DIR . 'includes/Legal/class-legal-pages.php';
 
 \Okuricart\Checkout\Furigana_Fields::init();
 \Okuricart\Noshi\Noshi_Request_Fields::init();
@@ -31,6 +32,7 @@ require_once OKURICART_DIR . 'includes/Noshi/class-noshi-request-fields.php';
 \Okuricart\Checkout\Input_Memory::init();
 \Okuricart\Admin\Postal_Import_Job::init();
 \Okuricart\Shipping\Free_Shipping_Bar::init();
+\Okuricart\Legal\Legal_Pages::init();
 
 // クラシックチェックアウトの郵便番号を半角に正規化してから WooCommerce の形式チェックに渡す
 // （全角入力「１５００００１」が「正しい郵便番号ではありません」で弾かれないように。JS無効時の保険も兼ねる）。

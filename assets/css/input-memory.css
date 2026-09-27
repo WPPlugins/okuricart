@@ -1,0 +1,47 @@
+.okuricart-input-memory {
+	/* クラシックチェックアウトの #customer_details はテーマ（Storefront等）で
+	   float を使った2カラムレイアウト（.col2-set）になっていることが多く、
+	   clear が無いとこのUIが右カラムの領域に食い込んで表示崩れを起こす。 */
+	clear: both;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 16px 0;
+	padding: 12px 14px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background: #fafafa;
+	/* ブロックチェックアウトは基準フォントが大きめで、既定だと同意文言だけが
+	   周囲のフィールドラベルより大きく見える。チェックアウトの本文サイズに揃える。 */
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.okuricart-input-memory__label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	cursor: pointer;
+	font-weight: normal;
+}
+
+.okuricart-input-memory__label input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.okuricart-input-memory__note {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #666;
+}
+
+.okuricart-input-memory__clear {
+	margin-top: 6px;
+	padding: 0;
+	background: none;
+	border: none;
+	color: #a00;
+	text-decoration: underline;
+	cursor: pointer;
+	font-size: 12px;
+}

@@ -1,0 +1,20 @@
+/* 送料無料バー（F-1）。控えめでテーマ非依存な見た目にする。 */
+.okuricart-free-shipping-bar {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	background: #eef6ec;
+	border: 1px solid #cfe3c9;
+	border-radius: 4px;
+	font-size: 0.95em;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.okuricart-free-shipping-bar.is-achieved {
+	background: #e6f2ff;
+	border-color: #b8dcff;
+}
+
+.okuricart-free-shipping-bar[hidden] {
+	display: none;
+}

@@ -30,6 +30,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Noshi_Request_Fields {
 
 	const FIELD_REQUESTED = 'okuricart/noshi-requested';
+	// 表書きと名入れを別欄にする（0.6.0）。noshi-note は 0.5.0 以前の注文の表示用に残す（入力には使わない）。
+	const FIELD_OMOTEGAKI = 'okuricart/noshi-omotegaki';
+	const FIELD_NAIRE     = 'okuricart/noshi-naire';
 	const FIELD_NOTE      = 'okuricart/noshi-note';
 
 	/**
@@ -37,16 +40,18 @@ class Noshi_Request_Fields {
 	 * Additional Checkout Fields API のIDに含まれる '/' と '-' は input name に使えないため別名にする。
 	 */
 	const CLASSIC_REQUESTED = 'okuricart_noshi_requested';
-	const CLASSIC_NOTE      = 'okuricart_noshi_note';
+	const CLASSIC_OMOTEGAKI = 'okuricart_noshi_omotegaki';
+	const CLASSIC_NAIRE     = 'okuricart_noshi_naire';
 
 	/**
 	 * クラシックの 'order' セクション内の表示順。order_comments（priority 未指定）の後ろに並ぶ。
 	 */
 	const PRIORITY_REQUESTED = 20;
-	const PRIORITY_NOTE      = 30;
+	const PRIORITY_OMOTEGAKI = 30;
+	const PRIORITY_NAIRE     = 40;
 
 	/**
-	 * 自由記入の最大文字数（表書き・名入れの範囲に収め、異常に長い入力を防ぐ）。
+	 * 各自由記入の最大文字数。
 	 */
 	const MAX_NOTE_LENGTH = 200;
 
@@ -109,8 +114,23 @@ class Noshi_Request_Fields {
 
 		Compat::register_checkout_field(
 			array(
-				'id'                => self::FIELD_NOTE,
-				'label'             => __( 'のしのご希望（表書き・名入れなど）', 'okuricart' ),
+				'id'                => self::FIELD_OMOTEGAKI,
+				'label'             => __( '表書き（のし上）', 'okuricart' ),
+				'location'          => 'order',
+				'type'              => 'text',
+				'required'          => false,
+				'attributes'        => array(
+					'maxLength' => self::MAX_NOTE_LENGTH,
+				),
+				'sanitize_callback' => array( __CLASS__, 'sanitize_note' ),
+				'validate_callback' => array( __CLASS__, 'validate_note' ),
+			)
+		);
+
+		Compat::register_checkout_field(
+			array(
+				'id'                => self::FIELD_NAIRE,
+				'label'             => __( '名入れ（のし下）', 'okuricart' ),
 				'location'          => 'order',
 				'type'              => 'text',
 				'required'          => false,
@@ -170,12 +190,20 @@ class Noshi_Request_Fields {
 			'class'    => array( 'form-row-wide', 'okuricart-noshi-requested' ),
 			'priority' => self::PRIORITY_REQUESTED,
 		);
-		$fields['order'][ self::CLASSIC_NOTE ]      = array(
-			'label'     => __( 'のしのご希望（表書き・名入れなど）', 'okuricart' ),
+		$fields['order'][ self::CLASSIC_OMOTEGAKI ] = array(
+			'label'     => __( '表書き（のし上）', 'okuricart' ),
 			'required'  => false,
 			'type'      => 'text',
-			'class'     => array( 'form-row-wide', 'okuricart-noshi-note' ),
-			'priority'  => self::PRIORITY_NOTE,
+			'class'     => array( 'form-row-wide', 'okuricart-noshi-omotegaki' ),
+			'priority'  => self::PRIORITY_OMOTEGAKI,
+			'maxlength' => self::MAX_NOTE_LENGTH,
+		);
+		$fields['order'][ self::CLASSIC_NAIRE ]     = array(
+			'label'     => __( '名入れ（のし下）', 'okuricart' ),
+			'required'  => false,
+			'type'      => 'text',
+			'class'     => array( 'form-row-wide', 'okuricart-noshi-naire' ),
+			'priority'  => self::PRIORITY_NAIRE,
 			'maxlength' => self::MAX_NOTE_LENGTH,
 		);
 
@@ -188,16 +216,24 @@ class Noshi_Request_Fields {
 	 */
 	public static function validate_classic_fields( $data, $errors ) {
 		unset( $data );
-
-		if ( ! isset( $_POST[ self::CLASSIC_NOTE ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce が process_checkout() で nonce を検証済み。
+		if ( ! $errors instanceof \WP_Error ) {
 			return;
 		}
 
-		// sanitize_note() が値をサニタイズする（静的解析はカスタム関数をサニタイザーとして認識できないための誤検知）。
-		$note   = self::sanitize_note( wp_unslash( $_POST[ self::CLASSIC_NOTE ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$result = self::validate_note( $note, array( 'label' => __( 'のしのご希望（表書き・名入れなど）', 'okuricart' ) ) );
-		if ( is_wp_error( $result ) && $errors instanceof \WP_Error ) {
-			$errors->add( 'validation', $result->get_error_message() );
+		$targets = array(
+			self::CLASSIC_OMOTEGAKI => __( '表書き（のし上）', 'okuricart' ),
+			self::CLASSIC_NAIRE     => __( '名入れ（のし下）', 'okuricart' ),
+		);
+		foreach ( $targets as $input => $label ) {
+			if ( ! isset( $_POST[ $input ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce が process_checkout() で nonce を検証済み。
+				continue;
+			}
+			// sanitize_note() が値をサニタイズする（静的解析はカスタム関数をサニタイザーとして認識できないための誤検知）。
+			$value  = self::sanitize_note( wp_unslash( $_POST[ $input ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$result = self::validate_note( $value, array( 'label' => $label ) );
+			if ( is_wp_error( $result ) ) {
+				$errors->add( 'validation', $result->get_error_message() );
+			}
 		}
 	}
 
@@ -214,13 +250,20 @@ class Noshi_Request_Fields {
 			$order->delete_meta_data( self::meta_key( self::FIELD_REQUESTED ) );
 		}
 
-		if ( isset( $_POST[ self::CLASSIC_NOTE ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$inputs = array(
+			self::CLASSIC_OMOTEGAKI => self::FIELD_OMOTEGAKI,
+			self::CLASSIC_NAIRE     => self::FIELD_NAIRE,
+		);
+		foreach ( $inputs as $input => $field_id ) {
+			if ( ! isset( $_POST[ $input ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				continue;
+			}
 			// sanitize_note() が値をサニタイズする（静的解析はカスタム関数をサニタイザーとして認識できないための誤検知）。
-			$note = self::sanitize_note( wp_unslash( $_POST[ self::CLASSIC_NOTE ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			if ( '' !== $note ) {
-				$order->update_meta_data( self::meta_key( self::FIELD_NOTE ), $note );
+			$value = self::sanitize_note( wp_unslash( $_POST[ $input ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			if ( '' !== $value ) {
+				$order->update_meta_data( self::meta_key( $field_id ), $value );
 			} else {
-				$order->delete_meta_data( self::meta_key( self::FIELD_NOTE ) );
+				$order->delete_meta_data( self::meta_key( $field_id ) );
 			}
 		}
 
@@ -295,6 +338,17 @@ class Noshi_Request_Fields {
 		return in_array( strtolower( trim( (string) $value ) ), array( '1', 'true', 'yes' ), true );
 	}
 
+	public static function get_omotegaki( \WC_Order $order ) {
+		return self::sanitize_note( $order->get_meta( self::meta_key( self::FIELD_OMOTEGAKI ) ) );
+	}
+
+	public static function get_naire( \WC_Order $order ) {
+		return self::sanitize_note( $order->get_meta( self::meta_key( self::FIELD_NAIRE ) ) );
+	}
+
+	/**
+	 * 0.5.0 以前の注文の「のしのご希望」（表書き・名入れ統合欄）。新規注文では使わない（後方互換の表示用）。
+	 */
 	public static function get_note( \WC_Order $order ) {
 		return self::sanitize_note( $order->get_meta( self::meta_key( self::FIELD_NOTE ) ) );
 	}
@@ -316,15 +370,23 @@ class Noshi_Request_Fields {
 	 */
 	private static function display_rows( \WC_Order $order ) {
 		$requested = self::is_requested( $order );
-		$note      = self::get_note( $order );
+		$omotegaki = self::get_omotegaki( $order );
+		$naire     = self::get_naire( $order );
+		$note      = self::get_note( $order ); // 0.5.0 以前の注文のみ。
 
-		if ( ! $requested && '' === $note ) {
+		if ( ! $requested && '' === $omotegaki && '' === $naire && '' === $note ) {
 			return array();
 		}
 
 		$rows = array(
 			__( 'のし', 'okuricart' ) => $requested ? __( '希望あり', 'okuricart' ) : __( '希望なし', 'okuricart' ),
 		);
+		if ( '' !== $omotegaki ) {
+			$rows[ __( '表書き', 'okuricart' ) ] = $omotegaki;
+		}
+		if ( '' !== $naire ) {
+			$rows[ __( '名入れ', 'okuricart' ) ] = $naire;
+		}
 		if ( '' !== $note ) {
 			$rows[ __( 'のしのご希望', 'okuricart' ) ] = $note;
 		}
@@ -411,7 +473,7 @@ class Noshi_Request_Fields {
 
 		$index = 0;
 		foreach ( $rows as $label => $value ) {
-			$fields[ 0 === $index ? 'okuricart_noshi' : 'okuricart_noshi_note' ] = array(
+			$fields[ 'okuricart_noshi_' . $index ] = array(
 				'label' => $label,
 				'value' => $value,
 			);
@@ -430,7 +492,8 @@ class Noshi_Request_Fields {
 			$columns = array();
 		}
 		$columns['okuricart_noshi_requested'] = __( 'のし希望', 'okuricart' );
-		$columns['okuricart_noshi_note']      = __( 'のしのご希望', 'okuricart' );
+		$columns['okuricart_noshi_omotegaki'] = __( '表書き', 'okuricart' );
+		$columns['okuricart_noshi_naire']     = __( '名入れ', 'okuricart' );
 		return $columns;
 	}
 
@@ -439,10 +502,14 @@ class Noshi_Request_Fields {
 
 		if ( $order instanceof \WC_Order ) {
 			$export_item['okuricart_noshi_requested'] = self::is_requested( $order ) ? __( '希望あり', 'okuricart' ) : '';
-			$export_item['okuricart_noshi_note']      = self::get_note( $order );
+			// 名入れ欄には、0.5.0 以前の注文の統合欄（のしのご希望）もフォールバックとして出す。
+			$export_item['okuricart_noshi_omotegaki'] = self::get_omotegaki( $order );
+			$naire                                    = self::get_naire( $order );
+			$export_item['okuricart_noshi_naire']     = '' !== $naire ? $naire : self::get_note( $order );
 		} else {
 			$export_item['okuricart_noshi_requested'] = '';
-			$export_item['okuricart_noshi_note']      = '';
+			$export_item['okuricart_noshi_omotegaki'] = '';
+			$export_item['okuricart_noshi_naire']     = '';
 		}
 
 		return $export_item;

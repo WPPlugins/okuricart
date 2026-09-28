@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Okuricart
  * Description:       日本のギフト・食品ECのための、壊れず・美しく・設定がラクな日本式チェックアウト（フリガナ・郵便番号→住所自動入力・全国郵便番号データ取込・入力記憶・送料無料バー・のし受付・配達希望日/時間帯・特商法表記）をWooCommerceに追加します。
- * Version:           0.5.0
+ * Version:           0.6.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'OKURICART_VERSION', '0.5.0' );
+define( 'OKURICART_VERSION', '0.6.0' );
 define( 'OKURICART_FILE', __FILE__ );
 define( 'OKURICART_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OKURICART_URL', plugin_dir_url( __FILE__ ) );

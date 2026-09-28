@@ -155,12 +155,13 @@ class Delivery_DateTime_Fields {
 			}
 			Compat::register_checkout_field(
 				array(
-					'id'       => self::FIELD_DATE,
-					'label'    => __( '配達希望日', 'okuricart' ),
-					'location' => 'order',
-					'type'     => 'select',
-					'required' => false,
-					'options'  => $options,
+					'id'          => self::FIELD_DATE,
+					'label'       => __( '配達希望日', 'okuricart' ),
+					'location'    => 'order',
+					'type'        => 'select',
+					'required'    => false,
+					'placeholder' => __( '指定なし', 'okuricart' ),
+					'options'     => $options,
 				)
 			);
 		}
@@ -176,12 +177,13 @@ class Delivery_DateTime_Fields {
 			}
 			Compat::register_checkout_field(
 				array(
-					'id'       => self::FIELD_SLOT,
-					'label'    => __( '配達希望時間帯', 'okuricart' ),
-					'location' => 'order',
-					'type'     => 'select',
-					'required' => false,
-					'options'  => $options,
+					'id'          => self::FIELD_SLOT,
+					'label'       => __( '配達希望時間帯', 'okuricart' ),
+					'location'    => 'order',
+					'type'        => 'select',
+					'required'    => false,
+					'placeholder' => __( '指定なし', 'okuricart' ),
+					'options'     => $options,
 				)
 			);
 		}

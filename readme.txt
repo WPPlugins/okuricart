@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -93,6 +93,10 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.6.0 =
+* Improved: the noshi request now has separate "表書き（のし上）" (title) and "名入れ（のし下）" (name) fields, instead of a single free-text field. Orders placed before this update keep showing their combined text.
+* Improved: the delivery date and time-slot selectors now show "指定なし" (none) as the default option on both block and classic checkout.
+
 = 0.5.0 =
 * New: Specified Commercial Transactions Act (特定商取引法に基づく表記) helper. Enter your business details under WooCommerce > Settings > Okuricart and the [okuricart_tokushoho] shortcode renders them as a table (a one-click button also creates a page containing it). The page always reflects your current settings.
 * New: pre-order confirmation notice at checkout (block and classic), for the 2022 amended Act. Before placing the order it shows the returns/cancellation terms and a link to the notice page. It is off by default and only appears once your details are filled in.
@@ -114,6 +118,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.6.0 =
+Splits the noshi request into separate title/name fields and shows "指定なし" as the default for the delivery date/time selectors. No data migration is needed; older orders keep their existing values.
 
 = 0.5.0 =
 Adds a Specified Commercial Transactions Act (特定商取引法に基づく表記) page helper and an optional pre-order confirmation notice at checkout. No data migration is needed; the checkout notice is off by default.

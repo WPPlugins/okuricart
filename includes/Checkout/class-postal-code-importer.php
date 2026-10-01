@@ -241,7 +241,7 @@ class Postal_Code_Importer {
 			}
 		}
 		if ( '' === $csv ) {
-			return new \WP_Error( 'okuricart_no_csv', __( 'ダウンロードした ZIP に CSV が見つかりませんでした。', 'okuricart' ) );
+			return new \WP_Error( 'okuricart_no_csv', __( 'No CSV file was found in the downloaded ZIP.', 'okuricart' ) );
 		}
 
 		return self::import_into_live_table_via_swap( $csv );
@@ -265,13 +265,13 @@ class Postal_Code_Importer {
 		$wpdb->query( "DROP TABLE IF EXISTS `{$new}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$created = $wpdb->query( "CREATE TABLE `{$new}` LIKE `{$live}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		if ( false === $created ) {
-			return new \WP_Error( 'okuricart_create_temp_failed', __( '一時テーブルの作成に失敗しました。', 'okuricart' ) );
+			return new \WP_Error( 'okuricart_create_temp_failed', __( 'Failed to create the temporary table.', 'okuricart' ) );
 		}
 
 		$count = self::import_from_utf_all_csv( $csv_path, true, $new );
 		if ( false === $count || $count <= 0 ) {
 			$wpdb->query( "DROP TABLE IF EXISTS `{$new}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
-			return new \WP_Error( 'okuricart_import_failed', __( 'CSV の取り込みに失敗しました。', 'okuricart' ) );
+			return new \WP_Error( 'okuricart_import_failed', __( 'Failed to import the CSV.', 'okuricart' ) );
 		}
 
 		// 1文の RENAME で原子的に入れ替える（補完が途切れない）。失敗時は新テーブルを破棄。
@@ -279,7 +279,7 @@ class Postal_Code_Importer {
 		$swapped = $wpdb->query( "RENAME TABLE `{$live}` TO `{$old}`, `{$new}` TO `{$live}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		if ( false === $swapped ) {
 			$wpdb->query( "DROP TABLE IF EXISTS `{$new}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
-			return new \WP_Error( 'okuricart_swap_failed', __( 'テーブルの入れ替えに失敗しました。', 'okuricart' ) );
+			return new \WP_Error( 'okuricart_swap_failed', __( 'Failed to swap the tables.', 'okuricart' ) );
 		}
 		$wpdb->query( "DROP TABLE IF EXISTS `{$old}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 

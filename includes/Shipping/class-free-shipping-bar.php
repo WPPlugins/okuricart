@@ -132,12 +132,12 @@ class Free_Shipping_Bar {
 	 */
 	public static function message_html( array $status ) {
 		if ( $status['achieved'] ) {
-			return esc_html__( '送料無料です', 'okuricart' );
+			return esc_html__( 'Free shipping unlocked', 'okuricart' );
 		}
 
 		return sprintf(
 			/* translators: %s: 送料無料までの残り金額（wc_price 整形済み）。 */
-			esc_html__( 'あと %s で送料無料', 'okuricart' ),
+			esc_html__( '%s more for free shipping', 'okuricart' ),
 			wp_kses_post( wc_price( $status['remaining'] ) )
 		);
 	}
@@ -242,7 +242,7 @@ class Free_Shipping_Bar {
 	public static function store_api_schema() {
 		return array(
 			'free_shipping_bar' => array(
-				'description' => __( '送料無料バーの状態', 'okuricart' ),
+				'description' => __( 'Free shipping bar status', 'okuricart' ),
 				'type'        => 'object',
 				'readonly'    => true,
 				'properties'  => array(

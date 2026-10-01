@@ -144,9 +144,9 @@ class Furigana_Fields {
 				'pairs' => self::auto_kana_pairs(),
 				'i18n'  => array(
 					// 変換を伴う自動入力後に確認を促す注記（P1-4）。読みは誤り得るため。
-					'confirm' => __( '自動入力されたフリガナをご確認ください。', 'okuricart' ),
+					'confirm' => __( 'Please check the auto-filled furigana.', 'okuricart' ),
 					// 予測変換等で読みを取りこぼし自動入力を見送ったときの注記（P1-4）。
-					'manual'  => __( 'フリガナを自動入力できませんでした。ご確認・ご入力ください。', 'okuricart' ),
+					'manual'  => __( 'Furigana could not be filled in automatically. Please check and enter it.', 'okuricart' ),
 				),
 			)
 		);
@@ -172,7 +172,7 @@ class Furigana_Fields {
 		Compat::register_checkout_field(
 			array(
 				'id'                => self::FIELD_LAST,
-				'label'             => __( 'セイ（フリガナ）', 'okuricart' ),
+				'label'             => __( 'Last name (furigana)', 'okuricart' ),
 				'location'          => 'address',
 				'type'              => 'text',
 				'index'             => self::PRIORITY_LAST,
@@ -185,7 +185,7 @@ class Furigana_Fields {
 		Compat::register_checkout_field(
 			array(
 				'id'                => self::FIELD_FIRST,
-				'label'             => __( 'メイ（フリガナ）', 'okuricart' ),
+				'label'             => __( 'First name (furigana)', 'okuricart' ),
 				'location'          => 'address',
 				'type'              => 'text',
 				'index'             => self::PRIORITY_FIRST,
@@ -207,14 +207,14 @@ class Furigana_Fields {
 			}
 
 			$fields[ $type ][ "{$type}_okuricart_kana_last_name" ]  = array(
-				'label'    => __( 'セイ（フリガナ）', 'okuricart' ),
+				'label'    => __( 'Last name (furigana)', 'okuricart' ),
 				'required' => Settings::kana_required(),
 				'type'     => 'text',
 				'class'    => array( 'form-row-first' ),
 				'priority' => self::PRIORITY_LAST,
 			);
 			$fields[ $type ][ "{$type}_okuricart_kana_first_name" ] = array(
-				'label'    => __( 'メイ（フリガナ）', 'okuricart' ),
+				'label'    => __( 'First name (furigana)', 'okuricart' ),
 				'required' => Settings::kana_required(),
 				'type'     => 'text',
 				'class'    => array( 'form-row-last' ),
@@ -241,14 +241,14 @@ class Furigana_Fields {
 				// sanitize_kana() が値をサニタイズする（静的解析はカスタム関数をサニタイザーとして認識できないための誤検知）。
 				$value  = self::sanitize_kana( wp_unslash( $_POST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				$labels = array(
-					'last_name'  => __( 'セイ（フリガナ）', 'okuricart' ),
-					'first_name' => __( 'メイ（フリガナ）', 'okuricart' ),
+					'last_name'  => __( 'Last name (furigana)', 'okuricart' ),
+					'first_name' => __( 'First name (furigana)', 'okuricart' ),
 				);
 				$label  = 'shipping' === $type
 					/* translators: %s: field label. */
-					? sprintf( __( '配送先欄の %s', 'okuricart' ), $labels[ $part ] )
+					? sprintf( __( 'Shipping %s', 'okuricart' ), $labels[ $part ] )
 					/* translators: %s: field label. */
-					: sprintf( __( '請求先欄の %s', 'okuricart' ), $labels[ $part ] );
+					: sprintf( __( 'Billing %s', 'okuricart' ), $labels[ $part ] );
 				$result = self::validate_kana( $value, array( 'label' => $label ) );
 				if ( is_wp_error( $result ) ) {
 					$errors->add( 'validation', $result->get_error_message() );
@@ -361,7 +361,7 @@ class Furigana_Fields {
 				'okuricart_kana_too_long',
 				sprintf(
 					/* translators: %d: maximum number of characters. */
-					__( 'フリガナは%d文字以内で入力してください。', 'okuricart' ),
+					__( 'Furigana must be %d characters or fewer.', 'okuricart' ),
 					self::MAX_KANA_LENGTH
 				)
 			);
@@ -375,8 +375,8 @@ class Furigana_Fields {
 				'okuricart_invalid_kana',
 				'' !== $label
 					/* translators: %s: field label, e.g. セイ（フリガナ）. */
-					? sprintf( __( '%s はカタカナで入力してください。', 'okuricart' ), $label )
-					: __( 'カタカナで入力してください。', 'okuricart' )
+					? sprintf( __( 'Please enter %s in katakana.', 'okuricart' ), $label )
+					: __( 'Please enter in katakana.', 'okuricart' )
 			);
 		}
 
@@ -466,7 +466,7 @@ class Furigana_Fields {
 
 		printf(
 			'<p class="okuricart-kana"><strong>%s:</strong> %s</p>',
-			esc_html__( 'フリガナ', 'okuricart' ),
+			esc_html__( 'Furigana', 'okuricart' ),
 			esc_html( $kana )
 		);
 	}
@@ -487,14 +487,14 @@ class Furigana_Fields {
 		if ( '' !== $billing_kana ) {
 			printf(
 				'<p><strong>%s:</strong> %s</p>',
-				esc_html__( 'ご注文者フリガナ', 'okuricart' ),
+				esc_html__( 'Billing furigana', 'okuricart' ),
 				esc_html( $billing_kana )
 			);
 		}
 		if ( '' !== $shipping_kana && $shipping_kana !== $billing_kana ) {
 			printf(
 				'<p><strong>%s:</strong> %s</p>',
-				esc_html__( 'お届け先フリガナ', 'okuricart' ),
+				esc_html__( 'Shipping furigana', 'okuricart' ),
 				esc_html( $shipping_kana )
 			);
 		}
@@ -518,10 +518,10 @@ class Furigana_Fields {
 
 		if ( $plain_text ) {
 			if ( '' !== $billing_kana ) {
-				echo esc_html__( 'ご注文者フリガナ', 'okuricart' ) . ': ' . esc_html( $billing_kana ) . "\n";
+				echo esc_html__( 'Billing furigana', 'okuricart' ) . ': ' . esc_html( $billing_kana ) . "\n";
 			}
 			if ( '' !== $shipping_kana && $shipping_kana !== $billing_kana ) {
-				echo esc_html__( 'お届け先フリガナ', 'okuricart' ) . ': ' . esc_html( $shipping_kana ) . "\n";
+				echo esc_html__( 'Shipping furigana', 'okuricart' ) . ': ' . esc_html( $shipping_kana ) . "\n";
 			}
 			return;
 		}
@@ -557,8 +557,8 @@ class Furigana_Fields {
 		}
 
 		$label = $is_shipping
-			? __( 'お届け先フリガナ', 'okuricart' )
-			: __( 'ご注文者フリガナ', 'okuricart' );
+			? __( 'Shipping furigana', 'okuricart' )
+			: __( 'Billing furigana', 'okuricart' );
 
 		// コアの render_additional_field と同じ dt/dd マークアップに揃える
 		// （ラベルへのコロン付与はコア側CSSの dt::after が担うため、ここでは付けない）。
@@ -581,8 +581,8 @@ class Furigana_Fields {
 	 * ------------------------------------------------------------------ */
 
 	public static function add_export_columns( $columns ) {
-		$columns['okuricart_billing_kana']  = __( 'ご注文者フリガナ', 'okuricart' );
-		$columns['okuricart_shipping_kana'] = __( 'お届け先フリガナ', 'okuricart' );
+		$columns['okuricart_billing_kana']  = __( 'Billing furigana', 'okuricart' );
+		$columns['okuricart_shipping_kana'] = __( 'Shipping furigana', 'okuricart' );
 		return $columns;
 	}
 

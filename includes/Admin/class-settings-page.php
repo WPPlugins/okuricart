@@ -67,22 +67,22 @@ class Settings_Page extends \WC_Settings_Page {
 		$error_msg = Postal_Import_Job::error_message();
 
 		$status_labels = array(
-			'idle'    => __( '未実行', 'okuricart' ),
-			'queued'  => __( '実行待ち', 'okuricart' ),
-			'running' => __( '取り込み中…', 'okuricart' ),
-			'done'    => __( '完了', 'okuricart' ),
-			'error'   => __( 'エラー', 'okuricart' ),
+			'idle'    => __( 'Not run yet', 'okuricart' ),
+			'queued'  => __( 'Queued', 'okuricart' ),
+			'running' => __( 'Importing…', 'okuricart' ),
+			'done'    => __( 'Completed', 'okuricart' ),
+			'error'   => __( 'Error', 'okuricart' ),
 		);
 		$status_text   = isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : $status;
 
 		$count_line = sprintf(
 			/* translators: %s: 取り込み済みの件数。 */
-			__( '現在の取り込み件数: %s 件', 'okuricart' ),
+			__( 'Records imported: %s', 'okuricart' ),
 			number_format_i18n( $count )
 		);
 		$status_line = sprintf(
 			/* translators: %s: 取り込み状態のラベル。 */
-			__( '状態: %s', 'okuricart' ),
+			__( 'Status: %s', 'okuricart' ),
 			$status_text
 		);
 
@@ -90,10 +90,10 @@ class Settings_Page extends \WC_Settings_Page {
 		$queued = isset( $_GET['okuricart_postal_queued'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
 		<tr valign="top">
-			<th scope="row" class="titledesc"><?php esc_html_e( '全国データの取り込み', 'okuricart' ); ?></th>
+			<th scope="row" class="titledesc"><?php esc_html_e( 'Nationwide data import', 'okuricart' ); ?></th>
 			<td class="forminp">
 				<?php if ( $queued ) : ?>
-					<div class="notice notice-success inline"><p><?php esc_html_e( '取り込みを開始しました。バックグラウンドで実行されます。数分後にこのページを再読み込みして状態をご確認ください。', 'okuricart' ); ?></p></div>
+					<div class="notice notice-success inline"><p><?php esc_html_e( 'Import started. It runs in the background. Reload this page in a few minutes to check the status.', 'okuricart' ); ?></p></div>
 				<?php endif; ?>
 				<p>
 					<?php echo esc_html( $count_line ); ?><br>
@@ -102,7 +102,7 @@ class Settings_Page extends \WC_Settings_Page {
 						echo esc_html(
 							sprintf(
 								/* translators: %s: 最終取り込み日時。 */
-								__( '最終取り込み: %s', 'okuricart' ),
+								__( 'Last import: %s', 'okuricart' ),
 								wp_date( 'Y-m-d H:i', $last_at )
 							)
 						);
@@ -117,9 +117,9 @@ class Settings_Page extends \WC_Settings_Page {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( Postal_Import_Job::ADMIN_POST_ACTION ); ?>">
 					<?php wp_nonce_field( Postal_Import_Job::ADMIN_POST_ACTION ); ?>
-					<button type="submit" class="button" <?php disabled( $busy ); ?>><?php esc_html_e( '全国データを取り込む', 'okuricart' ); ?></button>
+					<button type="submit" class="button" <?php disabled( $busy ); ?>><?php esc_html_e( 'Import nationwide data', 'okuricart' ); ?></button>
 				</form>
-				<p class="description"><?php esc_html_e( '日本郵便の全国郵便番号データ（約12万件）をダウンロードして取り込みます。バックグラウンドで実行され、取り込み中も既存データ＋外部APIで補完は続きます。取り込み後は「外部APIでの補完」をOFFにできます。', 'okuricart' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Downloads and imports Japan Post\'s nationwide postal code data (about 120,000 records). The import runs in the background, and lookups keep working with the existing data and the external API in the meantime. After the import, you can turn off "External API fallback".', 'okuricart' ); ?></p>
 			</td>
 		</tr>
 		<?php
@@ -139,9 +139,9 @@ class Settings_Page extends \WC_Settings_Page {
 		 * @since 0.3.0
 		 * @param array<string, string> $sections セクションID => ラベル。'' は既定タブで、除去しないこと。
 		 */
-		$sections = (array) apply_filters( 'okuricart_settings_tabs', array( '' => __( '全般', 'okuricart' ) ) );
+		$sections = (array) apply_filters( 'okuricart_settings_tabs', array( '' => __( 'General', 'okuricart' ) ) );
 		if ( ! isset( $sections[''] ) ) {
-			$sections = array( '' => __( '全般', 'okuricart' ) ) + $sections;
+			$sections = array( '' => __( 'General', 'okuricart' ) ) + $sections;
 		}
 		return $sections;
 	}
@@ -155,14 +155,14 @@ class Settings_Page extends \WC_Settings_Page {
 		$saved = isset( $_GET['okuricart_tokushoho_saved'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 表示用フラグ（状態変更なし）。
 		?>
 		<tr valign="top">
-			<th scope="row" class="titledesc"><?php esc_html_e( '特商法ページ', 'okuricart' ); ?></th>
+			<th scope="row" class="titledesc"><?php esc_html_e( 'Legal notice page', 'okuricart' ); ?></th>
 			<td class="forminp">
 				<?php if ( $saved ) : ?>
-					<div class="notice notice-success inline"><p><?php esc_html_e( '「特定商取引法に基づく表記」ページを用意しました。内容は上のフォームの値が反映されます。', 'okuricart' ); ?></p></div>
+					<div class="notice notice-success inline"><p><?php esc_html_e( 'The "Specified Commercial Transactions Act notice" page is ready. Its content reflects the values in the form above.', 'okuricart' ); ?></p></div>
 				<?php endif; ?>
 				<?php if ( '' !== $url ) : ?>
 					<p>
-						<?php esc_html_e( '現在のページ:', 'okuricart' ); ?>
+						<?php esc_html_e( 'Current page:', 'okuricart' ); ?>
 						<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $url ); ?></a>
 					</p>
 				<?php endif; ?>
@@ -170,10 +170,10 @@ class Settings_Page extends \WC_Settings_Page {
 					<input type="hidden" name="action" value="<?php echo esc_attr( \Okuricart\Legal\Legal_Pages::ADMIN_POST_ACTION ); ?>">
 					<?php wp_nonce_field( \Okuricart\Legal\Legal_Pages::ADMIN_POST_ACTION ); ?>
 					<button type="submit" class="button">
-						<?php echo '' !== $url ? esc_html__( 'ページを再表示（公開）する', 'okuricart' ) : esc_html__( '特商法ページを作成する', 'okuricart' ); ?>
+						<?php echo '' !== $url ? esc_html__( 'Republish page', 'okuricart' ) : esc_html__( 'Create legal notice page', 'okuricart' ); ?>
 					</button>
 				</form>
-				<p class="description"><?php esc_html_e( 'ショートコード [okuricart_tokushoho] を任意の固定ページに貼っても表示できます。ページの内容は常に上のフォームの入力を反映します。', 'okuricart' ); ?></p>
+				<p class="description"><?php esc_html_e( 'You can also add the shortcode [okuricart_tokushoho] to any page. The content always reflects the form above.', 'okuricart' ); ?></p>
 			</td>
 		</tr>
 		<?php
@@ -187,13 +187,13 @@ class Settings_Page extends \WC_Settings_Page {
 	 */
 	protected static function weekday_options() {
 		return array(
-			1 => __( '月曜日', 'okuricart' ),
-			2 => __( '火曜日', 'okuricart' ),
-			3 => __( '水曜日', 'okuricart' ),
-			4 => __( '木曜日', 'okuricart' ),
-			5 => __( '金曜日', 'okuricart' ),
-			6 => __( '土曜日', 'okuricart' ),
-			7 => __( '日曜日', 'okuricart' ),
+			1 => __( 'Monday', 'okuricart' ),
+			2 => __( 'Tuesday', 'okuricart' ),
+			3 => __( 'Wednesday', 'okuricart' ),
+			4 => __( 'Thursday', 'okuricart' ),
+			5 => __( 'Friday', 'okuricart' ),
+			6 => __( 'Saturday', 'okuricart' ),
+			7 => __( 'Sunday', 'okuricart' ),
 		);
 	}
 
@@ -206,15 +206,15 @@ class Settings_Page extends \WC_Settings_Page {
 		$link = sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 			esc_url( OKURICART_PRO_URL ),
-			esc_html__( 'Okuricart Pro の詳細を見る', 'okuricart' )
+			esc_html__( 'Learn more about Okuricart Pro', 'okuricart' )
 		);
 
 		return array(
 			array(
 				'id'    => 'okuricart_pro',
 				'type'  => 'title',
-				'title' => __( 'Okuricart Pro（有料版）', 'okuricart' ),
-				'desc'  => esc_html__( '送料エンジン（運賃表・リードタイム・配達日時指定）、送り状CSV（ヤマトB2クラウド等）、決済ブリッジ（KOMOJU／Amazon Pay）、のしフル機能、複数配送先、帳票、リピート注文は、別プラグイン「Okuricart Pro」で提供します。無料版はこのまま全機能を使えます。', 'okuricart' ) . ' ' . $link,
+				'title' => __( 'Okuricart Pro (paid)', 'okuricart' ),
+				'desc'  => esc_html__( 'The shipping engine (rate tables, lead times, delivery date/time), shipping label CSV (Yamato B2 Cloud, etc.), payment bridges (KOMOJU / Amazon Pay), full noshi features, multiple shipping addresses, documents, and repeat orders are provided by the separate plugin "Okuricart Pro". Everything in the free version keeps working as is.', 'okuricart' ) . ' ' . $link,
 			),
 			array(
 				'id'   => 'okuricart_pro',
@@ -233,29 +233,29 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_postal_code',
 				'type'  => 'title',
-				'title' => __( '郵便番号→住所 自動入力', 'okuricart' ),
+				'title' => __( 'Postal code → address autofill', 'okuricart' ),
 			),
 			array(
 				'id'      => Settings::POSTAL_CODE_AUTOFILL,
 				'type'    => 'checkbox',
-				'title'   => __( '自動入力', 'okuricart' ),
-				'desc'    => __( '郵便番号の入力から都道府県・市区町村・町域を自動入力する', 'okuricart' ),
+				'title'   => __( 'Autofill', 'okuricart' ),
+				'desc'    => __( 'Fill in prefecture, city, and town from the postal code', 'okuricart' ),
 				'default' => $defaults[ Settings::POSTAL_CODE_AUTOFILL ],
 			),
 			array(
 				'id'       => Settings::POSTAL_CODE_ZIPCLOUD,
 				'type'     => 'checkbox',
-				'title'    => __( '外部APIでの補完', 'okuricart' ),
-				'desc'     => __( 'サイト内の郵便番号データに見つからない場合、zipcloud（外部サービス）に問い合わせる', 'okuricart' ),
-				'desc_tip' => __( '有効にすると、入力された郵便番号（7桁の数字のみ）が zipcloud に送信されます。日本郵便の全国データを取り込み済みなら無効にできます。', 'okuricart' ),
+				'title'    => __( 'External API fallback', 'okuricart' ),
+				'desc'     => __( 'Query zipcloud (an external service) when the postal code is not found in the site\'s data', 'okuricart' ),
+				'desc_tip' => __( 'When enabled, the entered postal code (7 digits only) is sent to zipcloud. You can disable this once Japan Post\'s nationwide data has been imported.', 'okuricart' ),
 				'default'  => $defaults[ Settings::POSTAL_CODE_ZIPCLOUD ],
 			),
 			array(
 				'id'       => Settings::BEHIND_PROXY,
 				'type'     => 'checkbox',
-				'title'    => __( 'CDN／プロキシ配下', 'okuricart' ),
-				'desc'     => __( 'CDN／リバースプロキシ（Cloudflare 等）の配下で運用している', 'okuricart' ),
-				'desc_tip' => __( '外部API（zipcloud）補完の回数制限に使う訪問者の判別を、サーバのIPではなく CF-Connecting-IP／X-Forwarded-For の値で行います。CDN配下では全訪問者が同じIPに見え、補完が途中で止まることがあるため、その場合にONにしてください。信頼できるプロキシ構成でのみ有効化してください（ヘッダは偽装され得ます）。', 'okuricart' ),
+				'title'    => __( 'Behind CDN/proxy', 'okuricart' ),
+				'desc'     => __( 'This site runs behind a CDN or reverse proxy (Cloudflare, etc.)', 'okuricart' ),
+				'desc_tip' => __( 'Identifies visitors for the external API (zipcloud) rate limit by CF-Connecting-IP / X-Forwarded-For instead of the server IP. Behind a CDN, all visitors appear to share one IP and lookups may stop working, so turn this on in that case. Enable only with a trusted proxy setup (these headers can be spoofed).', 'okuricart' ),
 				'default'  => $defaults[ Settings::BEHIND_PROXY ],
 			),
 			array(
@@ -265,9 +265,9 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'       => Settings::POSTAL_MONTHLY,
 				'type'     => 'checkbox',
-				'title'    => __( '月次自動更新', 'okuricart' ),
-				'desc'     => __( '全国データを毎月自動で再取り込みする', 'okuricart' ),
-				'desc_tip' => __( '日本郵便が毎月更新する全国データを、月次のバックグラウンドジョブで自動的に取り込み直します。手動で「全国データを取り込む」ボタンを押すこともできます。', 'okuricart' ),
+				'title'    => __( 'Monthly auto-update', 'okuricart' ),
+				'desc'     => __( 'Re-import nationwide data automatically every month', 'okuricart' ),
+				'desc_tip' => __( 'A monthly background job re-imports the nationwide data that Japan Post updates every month. You can also click the "Import nationwide data" button manually.', 'okuricart' ),
 				'default'  => $defaults[ Settings::POSTAL_MONTHLY ],
 			),
 			array(
@@ -278,22 +278,22 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_input_memory',
 				'type'  => 'title',
-				'title' => __( '入力記憶', 'okuricart' ),
-				'desc'  => __( 'お客様が同意した場合のみ、お名前・住所・電話番号をその端末のブラウザに保存し、次回の入力を省略します。同意チェックボックスは常に未チェックで表示されます（変更不可）。決済情報は保存しません。', 'okuricart' ),
+				'title' => __( 'Input memory', 'okuricart' ),
+				'desc'  => __( 'Only with the customer\'s consent, saves their name, address, and phone number in that device\'s browser so they can skip typing next time. The consent checkbox is always shown unchecked (not configurable). Payment information is never saved.', 'okuricart' ),
 			),
 			array(
 				'id'      => Settings::INPUT_MEMORY,
 				'type'    => 'checkbox',
-				'title'   => __( '入力記憶', 'okuricart' ),
-				'desc'    => __( 'チェックアウトに「この端末に入力内容を記憶する」を表示する', 'okuricart' ),
+				'title'   => __( 'Input memory', 'okuricart' ),
+				'desc'    => __( 'Show "Remember my details on this device" at checkout', 'okuricart' ),
 				'default' => $defaults[ Settings::INPUT_MEMORY ],
 			),
 			array(
 				'id'                => Settings::INPUT_MEMORY_TTL,
 				'type'              => 'number',
-				'title'             => __( '保存期間（日）', 'okuricart' ),
+				'title'             => __( 'Retention period (days)', 'okuricart' ),
 				/* translators: 1: minimum days, 2: maximum days. */
-				'desc'              => sprintf( __( '%1$d〜%2$d日', 'okuricart' ), Settings::TTL_MIN, Settings::TTL_MAX ),
+				'desc'              => sprintf( __( '%1$d–%2$d days', 'okuricart' ), Settings::TTL_MIN, Settings::TTL_MAX ),
 				'default'           => $defaults[ Settings::INPUT_MEMORY_TTL ],
 				'css'               => 'width: 6em;',
 				'custom_attributes' => array(
@@ -310,29 +310,29 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_kana',
 				'type'  => 'title',
-				'title' => __( 'フリガナ', 'okuricart' ),
+				'title' => __( 'Furigana', 'okuricart' ),
 			),
 			array(
 				'id'       => Settings::KANA_ENABLED,
 				'type'     => 'checkbox',
-				'title'    => __( 'フリガナ欄', 'okuricart' ),
-				'desc'     => __( 'チェックアウトにフリガナ欄（セイ・メイ）を表示する', 'okuricart' ),
-				'desc_tip' => __( '他のプラグイン（Japanized for WooCommerce 等）が既にフリガナ欄を追加している場合は、欄の二重表示を避けるためにOFFにできます。', 'okuricart' ),
+				'title'    => __( 'Furigana fields', 'okuricart' ),
+				'desc'     => __( 'Show furigana fields (last name / first name) at checkout', 'okuricart' ),
+				'desc_tip' => __( 'If another plugin (such as Japanized for WooCommerce) already adds furigana fields, turn this off to avoid duplicate fields.', 'okuricart' ),
 				'default'  => $defaults[ Settings::KANA_ENABLED ],
 			),
 			array(
 				'id'      => Settings::KANA_REQUIRED,
 				'type'    => 'checkbox',
-				'title'   => __( '必須入力', 'okuricart' ),
-				'desc'    => __( 'セイ・メイ（フリガナ）を必須項目にする', 'okuricart' ),
+				'title'   => __( 'Required', 'okuricart' ),
+				'desc'    => __( 'Make furigana (last name / first name) required', 'okuricart' ),
 				'default' => $defaults[ Settings::KANA_REQUIRED ],
 			),
 			array(
 				'id'       => Settings::KANA_AUTO,
 				'type'     => 'checkbox',
-				'title'    => __( '自動生成', 'okuricart' ),
-				'desc'     => __( '氏名（漢字）の入力に合わせてフリガナを自動で入力する', 'okuricart' ),
-				'desc_tip' => __( 'お客様が漢字の氏名を入力する際の読み（IME変換前のかな）からフリガナ欄を自動入力します。お客様はフリガナを手で修正できます。スマートフォンの予測変換では読みが不完全になることがあるため、自動入力後は確認を促す表示を出します。', 'okuricart' ),
+				'title'    => __( 'Auto-generate', 'okuricart' ),
+				'desc'     => __( 'Fill in furigana automatically as the name (kanji) is typed', 'okuricart' ),
+				'desc_tip' => __( 'Fills in the furigana fields from the reading (kana before IME conversion) as the customer types their name in kanji. Customers can edit the furigana manually. Because predictive input on smartphones may give incomplete readings, a message asking customers to check is shown after autofill.', 'okuricart' ),
 				'default'  => $defaults[ Settings::KANA_AUTO ],
 			),
 			array(
@@ -343,14 +343,14 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_free_shipping_bar',
 				'type'  => 'title',
-				'title' => __( '送料無料バー', 'okuricart' ),
+				'title' => __( 'Free shipping bar', 'okuricart' ),
 			),
 			array(
 				'id'       => Settings::FREE_SHIPPING_BAR,
 				'type'     => 'checkbox',
-				'title'    => __( '表示', 'okuricart' ),
-				'desc'     => __( 'カート・チェックアウトに「あと ¥○ で送料無料」を表示する', 'okuricart' ),
-				'desc_tip' => __( 'しきい値は WooCommerce の配送ゾーンの「送料無料」メソッドの最小注文金額を使います。送料無料メソッドが無いゾーンでは何も表示されません。', 'okuricart' ),
+				'title'    => __( 'Display', 'okuricart' ),
+				'desc'     => __( 'Show "¥○ more for free shipping" on the cart and checkout', 'okuricart' ),
+				'desc_tip' => __( 'The threshold is the minimum order amount of the "Free shipping" method in your WooCommerce shipping zones. Nothing is shown for zones without a free shipping method.', 'okuricart' ),
 				'default'  => $defaults[ Settings::FREE_SHIPPING_BAR ],
 			),
 			array(
@@ -361,14 +361,14 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_noshi',
 				'type'  => 'title',
-				'title' => __( 'のし受付', 'okuricart' ),
+				'title' => __( 'Noshi requests', 'okuricart' ),
 			),
 			array(
 				'id'       => Settings::NOSHI_ENABLED,
 				'type'     => 'checkbox',
-				'title'    => __( 'のし欄', 'okuricart' ),
-				'desc'     => __( 'チェックアウトに「のしを希望する」と「のしのご希望（表書き・名入れなど）」を表示する', 'okuricart' ),
-				'desc_tip' => __( 'ギフト用途でない店舗はOFFにできます。OFFにしても、過去の注文に保存されたのしの希望は管理画面・メール・注文詳細に表示されます。', 'okuricart' ),
+				'title'    => __( 'Noshi fields', 'okuricart' ),
+				'desc'     => __( 'Show "Request noshi" and the noshi details (inscription, name) at checkout', 'okuricart' ),
+				'desc_tip' => __( 'Stores that do not sell gifts can turn this off. Noshi requests saved in past orders are still shown in the admin, emails, and order details.', 'okuricart' ),
 				'default'  => $defaults[ Settings::NOSHI_ENABLED ],
 			),
 			array(
@@ -379,21 +379,21 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_delivery',
 				'type'  => 'title',
-				'title' => __( '配達希望日・時間帯', 'okuricart' ),
-				'desc'  => __( 'チェックアウトで、お客様が配達希望日と時間帯を選べるようにします。選べる日付は下の設定（受付までの日数・選択できる期間・定休日）から自動で作られ、休業日は選択肢に出ません。発地→着地のリードタイム表から「最短お届け日」を自動算出する高度な指定は Okuricart Pro（有料版）で提供します。', 'okuricart' ),
+				'title' => __( 'Preferred delivery date and time', 'okuricart' ),
+				'desc'  => __( 'Lets customers choose a preferred delivery date and time slot at checkout. Available dates are generated from the settings below (lead days, selectable period, closing days), and closed days are not offered. Advanced options such as calculating the earliest delivery date from an origin-to-destination lead-time table are available in Okuricart Pro (paid).', 'okuricart' ),
 			),
 			array(
 				'id'      => Settings::DELIVERY_ENABLED,
 				'type'    => 'checkbox',
-				'title'   => __( '配達希望日・時間帯欄', 'okuricart' ),
-				'desc'    => __( 'チェックアウトに「配達希望日」と「配達希望時間帯」を表示する', 'okuricart' ),
+				'title'   => __( 'Delivery date and time fields', 'okuricart' ),
+				'desc'    => __( 'Show "Preferred delivery date" and "Preferred delivery time" at checkout', 'okuricart' ),
 				'default' => $defaults[ Settings::DELIVERY_ENABLED ],
 			),
 			array(
 				'id'                => Settings::DELIVERY_LEAD_DAYS,
 				'type'              => 'number',
-				'title'             => __( '受付までの日数', 'okuricart' ),
-				'desc'              => __( '今日から何日後を最初に選べるようにするか（例: 2 なら明後日から）', 'okuricart' ),
+				'title'             => __( 'Lead days', 'okuricart' ),
+				'desc'              => __( 'Number of days from today until the first selectable date (e.g. 2 starts from the day after tomorrow)', 'okuricart' ),
 				'default'           => $defaults[ Settings::DELIVERY_LEAD_DAYS ],
 				'css'               => 'width: 6em;',
 				'custom_attributes' => array(
@@ -405,8 +405,8 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'                => Settings::DELIVERY_WINDOW_DAYS,
 				'type'              => 'number',
-				'title'             => __( '選択できる期間（日）', 'okuricart' ),
-				'desc'              => __( '受付開始日から何日先まで選べるようにするか', 'okuricart' ),
+				'title'             => __( 'Selectable period (days)', 'okuricart' ),
+				'desc'              => __( 'Number of days after the first selectable date that customers can choose', 'okuricart' ),
 				'default'           => $defaults[ Settings::DELIVERY_WINDOW_DAYS ],
 				'css'               => 'width: 6em;',
 				'custom_attributes' => array(
@@ -419,16 +419,16 @@ class Settings_Page extends \WC_Settings_Page {
 				'id'      => Settings::DELIVERY_CLOSED_WDAY,
 				'type'    => 'multiselect',
 				'class'   => 'wc-enhanced-select',
-				'title'   => __( '定休の曜日', 'okuricart' ),
-				'desc'    => __( '選んだ曜日は配達希望日に出しません', 'okuricart' ),
+				'title'   => __( 'Regular closing days', 'okuricart' ),
+				'desc'    => __( 'Selected weekdays are not offered as delivery dates', 'okuricart' ),
 				'default' => $defaults[ Settings::DELIVERY_CLOSED_WDAY ],
 				'options' => self::weekday_options(),
 			),
 			array(
 				'id'          => Settings::DELIVERY_CLOSED_DATE,
 				'type'        => 'textarea',
-				'title'       => __( '店休日（個別指定）', 'okuricart' ),
-				'desc'        => __( '1行に1日、YYYY-MM-DD 形式で入力します（例: 2026-12-31）。年末年始・臨時休業などをここで除外します。', 'okuricart' ),
+				'title'       => __( 'Closed dates', 'okuricart' ),
+				'desc'        => __( 'One date per line in YYYY-MM-DD format (e.g. 2026-12-31). Use this to exclude year-end holidays, temporary closures, and so on.', 'okuricart' ),
 				'default'     => $defaults[ Settings::DELIVERY_CLOSED_DATE ],
 				'css'         => 'width: 20em; height: 8em;',
 				'placeholder' => "2026-12-31\n2027-01-01",
@@ -436,8 +436,8 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'      => Settings::DELIVERY_TIME_SLOTS,
 				'type'    => 'textarea',
-				'title'   => __( '時間帯の候補', 'okuricart' ),
-				'desc'    => __( '1行に1件。空にすると時間帯の欄を表示しません。', 'okuricart' ),
+				'title'   => __( 'Time slot options', 'okuricart' ),
+				'desc'    => __( 'One per line. Leave empty to hide the time slot field.', 'okuricart' ),
 				'default' => $defaults[ Settings::DELIVERY_TIME_SLOTS ],
 				'css'     => 'width: 20em; height: 8em;',
 			),
@@ -449,92 +449,92 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_legal',
 				'type'  => 'title',
-				'title' => __( '特定商取引法に基づく表記・法定ページ', 'okuricart' ),
-				'desc'  => __( '日本の通信販売で必要な「特定商取引法に基づく表記」を、下記の入力から生成します。※本機能は法的助言ではありません。記載内容が自店の実態・最新の法令に合っているかは、店舗ご自身（必要に応じて専門家）でご確認ください。返品規約やプライバシーポリシーの本文は自動生成しません。', 'okuricart' ),
+				'title' => __( 'Legal notice and required pages', 'okuricart' ),
+				'desc'  => __( 'Generates the "Specified Commercial Transactions Act notice" required for mail-order sales in Japan from the fields below. Note: this feature is not legal advice. Please check yourself (with a professional if needed) that the content matches your store\'s actual practices and current law. Return policy and privacy policy texts are not generated.', 'okuricart' ),
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_NAME,
 				'type'  => 'text',
-				'title' => __( '販売事業者名', 'okuricart' ),
-				'desc'  => __( '正式名称または屋号', 'okuricart' ),
+				'title' => __( 'Seller', 'okuricart' ),
+				'desc'  => __( 'Legal name or trade name', 'okuricart' ),
 				'css'   => 'min-width: 320px;',
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_MANAGER,
 				'type'  => 'text',
-				'title' => __( '運営統括責任者', 'okuricart' ),
+				'title' => __( 'Responsible manager', 'okuricart' ),
 				'css'   => 'min-width: 320px;',
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_ADDRESS,
 				'type'  => 'textarea',
-				'title' => __( '所在地', 'okuricart' ),
-				'desc'  => __( '郵便番号・住所（番地まで）', 'okuricart' ),
+				'title' => __( 'Address', 'okuricart' ),
+				'desc'  => __( 'Postal code and full address', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_PHONE,
 				'type'  => 'text',
-				'title' => __( '電話番号', 'okuricart' ),
-				'desc'  => __( '確実につながる番号', 'okuricart' ),
+				'title' => __( 'Phone number', 'okuricart' ),
+				'desc'  => __( 'A number where you can be reliably reached', 'okuricart' ),
 				'css'   => 'min-width: 320px;',
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_HOURS,
 				'type'  => 'text',
-				'title' => __( '電話受付時間', 'okuricart' ),
-				'desc'  => __( '例: 平日 10:00〜17:00（任意）', 'okuricart' ),
+				'title' => __( 'Phone hours', 'okuricart' ),
+				'desc'  => __( 'e.g. Weekdays 10:00–17:00 (optional)', 'okuricart' ),
 				'css'   => 'min-width: 320px;',
 			),
 			array(
 				'id'    => Settings::LEGAL_SELLER_EMAIL,
 				'type'  => 'text',
-				'title' => __( 'メールアドレス', 'okuricart' ),
+				'title' => __( 'Email address', 'okuricart' ),
 				'css'   => 'min-width: 320px;',
 			),
 			array(
 				'id'      => Settings::LEGAL_PRICE,
 				'type'    => 'textarea',
-				'title'   => __( '販売価格', 'okuricart' ),
+				'title'   => __( 'Price', 'okuricart' ),
 				'default' => Settings::LEGAL_PRICE_DEFAULT,
 				'css'     => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_EXTRA_FEES,
 				'type'  => 'textarea',
-				'title' => __( '商品代金以外の必要料金', 'okuricart' ),
-				'desc'  => __( '送料・消費税・代引き手数料など', 'okuricart' ),
+				'title' => __( 'Additional fees', 'okuricart' ),
+				'desc'  => __( 'Shipping, consumption tax, cash-on-delivery fee, etc.', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_PAYMENT_METHODS,
 				'type'  => 'textarea',
-				'title' => __( 'お支払い方法', 'okuricart' ),
+				'title' => __( 'Payment methods', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_PAYMENT_TIMING,
 				'type'  => 'textarea',
-				'title' => __( 'お支払い時期', 'okuricart' ),
+				'title' => __( 'Payment timing', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_DELIVERY_TIMING,
 				'type'  => 'textarea',
-				'title' => __( '商品のお届け時期', 'okuricart' ),
+				'title' => __( 'Delivery timing', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_RETURNS,
 				'type'  => 'textarea',
-				'title' => __( '返品・キャンセルについて', 'okuricart' ),
-				'desc'  => __( '返品の可否・条件・送料負担など（最終確認画面の法定表示にも使われます）', 'okuricart' ),
+				'title' => __( 'Returns and cancellations', 'okuricart' ),
+				'desc'  => __( 'Whether returns are accepted, conditions, who pays return shipping, etc. (also used in the legal notice on the final confirmation screen)', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 6em;',
 			),
 			array(
 				'id'    => Settings::LEGAL_EXTRA,
 				'type'  => 'textarea',
-				'title' => __( 'その他（任意）', 'okuricart' ),
+				'title' => __( 'Other (optional)', 'okuricart' ),
 				'css'   => 'min-width: 320px; height: 4em;',
 			),
 			array(
@@ -544,15 +544,15 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'       => Settings::LEGAL_NOTICE_ENABLED,
 				'type'     => 'checkbox',
-				'title'    => __( '最終確認画面の法定表示', 'okuricart' ),
-				'desc'     => __( '注文確定前に、返品・キャンセルの確認と特商法ページへのリンクを表示する', 'okuricart' ),
-				'desc_tip' => __( '2022年の改正特定商取引法では、最終確認画面で申込みの撤回・解除（返品・キャンセル）に関する事項の表示が求められます。数量・金額・支払時期/方法・お届け時期は WooCommerce の注文内容で表示されます。上の特商法情報を入力してから有効にしてください。', 'okuricart' ),
+				'title'    => __( 'Legal notice on final confirmation', 'okuricart' ),
+				'desc'     => __( 'Show return/cancellation terms and a link to the legal notice page before the order is placed', 'okuricart' ),
+				'desc_tip' => __( 'The 2022 amendment to the Specified Commercial Transactions Act requires the final confirmation screen to show terms for withdrawing or cancelling the order (returns and cancellations). Quantity, amount, payment timing/method, and delivery timing are shown in the WooCommerce order details. Fill in the legal notice details above before enabling this.', 'okuricart' ),
 				'default'  => $defaults[ Settings::LEGAL_NOTICE_ENABLED ],
 			),
 			array(
 				'id'      => Settings::LEGAL_NOTICE_TEXT,
 				'type'    => 'textarea',
-				'title'   => __( '最終確認の表示文', 'okuricart' ),
+				'title'   => __( 'Final confirmation text', 'okuricart' ),
 				'default' => Settings::LEGAL_NOTICE_DEFAULT,
 				'css'     => 'min-width: 320px; height: 5em;',
 			),
@@ -564,13 +564,13 @@ class Settings_Page extends \WC_Settings_Page {
 			array(
 				'id'    => 'okuricart_data',
 				'type'  => 'title',
-				'title' => __( 'データ', 'okuricart' ),
+				'title' => __( 'Data', 'okuricart' ),
 			),
 			array(
 				'id'      => Settings::DELETE_DATA,
 				'type'    => 'checkbox',
-				'title'   => __( 'アンインストール時', 'okuricart' ),
-				'desc'    => __( 'プラグイン削除時に Okuricart のデータ（郵便番号データ・配送先データ・設定）を削除する', 'okuricart' ),
+				'title'   => __( 'On uninstall', 'okuricart' ),
+				'desc'    => __( 'Delete Okuricart data (postal code data, shipping address data, and settings) when the plugin is deleted', 'okuricart' ),
 				'default' => $defaults[ Settings::DELETE_DATA ],
 			),
 			array(

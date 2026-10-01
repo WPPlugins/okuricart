@@ -176,7 +176,7 @@
 		checkbox.checked = !! hasExistingConsent;
 
 		var text = document.createElement( 'span' );
-		text.textContent = STRINGS.label || 'この端末に入力内容を記憶する（次回は入力不要）';
+		text.textContent = STRINGS.label || 'Remember my details on this device (no need to re-enter next time)';
 
 		label.appendChild( checkbox );
 		label.appendChild( text );
@@ -184,13 +184,13 @@
 
 		var note = document.createElement( 'p' );
 		note.className = 'okuricart-input-memory__note';
-		note.textContent = STRINGS.note || 'お名前・住所・電話番号をこの端末にのみ保存します。決済情報は保存しません。会員登録は不要です。';
+		note.textContent = STRINGS.note || 'Your name, address, and phone number are saved on this device only. Payment information is not saved. No account required.';
 		wrap.appendChild( note );
 
 		var clearButton = document.createElement( 'button' );
 		clearButton.type = 'button';
 		clearButton.className = 'okuricart-input-memory__clear';
-		clearButton.textContent = STRINGS.clear || '記憶をクリア';
+		clearButton.textContent = STRINGS.clear || 'Clear saved details';
 		clearButton.style.display = hasExistingConsent ? '' : 'none';
 		wrap.appendChild( clearButton );
 

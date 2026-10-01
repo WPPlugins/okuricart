@@ -110,7 +110,7 @@ class Postal_Import_Job {
 	 */
 	public static function handle_admin_post() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( '権限がありません。', 'okuricart' ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'okuricart' ) );
 		}
 		check_admin_referer( self::ADMIN_POST_ACTION );
 

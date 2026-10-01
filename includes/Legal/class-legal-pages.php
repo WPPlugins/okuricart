@@ -82,7 +82,7 @@ class Legal_Pages {
 	 */
 	public static function handle_generate_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( '権限がありません。', 'okuricart' ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'okuricart' ) );
 		}
 		check_admin_referer( self::ADMIN_POST_ACTION );
 
@@ -176,13 +176,13 @@ class Legal_Pages {
 
 		if ( '' !== $returns ) {
 			$html .= '<p class="okuricart-legal-notice__returns"><strong>'
-				. esc_html__( '返品・キャンセルについて', 'okuricart' ) . '</strong><br>'
+				. esc_html__( 'Returns and cancellations', 'okuricart' ) . '</strong><br>'
 				. nl2br( esc_html( $returns ) ) . '</p>';
 		}
 
 		if ( '' !== $url ) {
 			$html .= '<p class="okuricart-legal-notice__link"><a href="' . esc_url( $url ) . '">'
-				. esc_html__( '特定商取引法に基づく表記', 'okuricart' ) . '</a></p>';
+				. esc_html__( 'Specified Commercial Transactions Act Notice', 'okuricart' ) . '</a></p>';
 		}
 
 		$html .= '</div>';

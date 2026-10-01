@@ -114,9 +114,9 @@ class Input_Memory {
 				'classicSuffixMap' => self::get_classic_suffix_map(),
 				'ttlDays'          => self::get_ttl_days(),
 				'strings'          => array(
-					'label' => __( 'この端末に入力内容を記憶する（次回は入力不要）', 'okuricart' ),
-					'note'  => __( 'お名前・住所・電話番号をこの端末にのみ保存します。決済情報は保存しません。会員登録は不要です。', 'okuricart' ),
-					'clear' => __( '記憶をクリア', 'okuricart' ),
+					'label' => __( 'Remember my details on this device (no need to re-enter next time)', 'okuricart' ),
+					'note'  => __( 'Your name, address, and phone number are saved on this device only. Payment information is not saved. No account required.', 'okuricart' ),
+					'clear' => __( 'Clear saved details', 'okuricart' ),
 				),
 			)
 		);

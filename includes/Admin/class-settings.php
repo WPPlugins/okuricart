@@ -258,18 +258,18 @@ class Settings {
 	 */
 	public static function tokushoho_fields() {
 		$rows = array(
-			__( '販売事業者名', 'okuricart' )       => get_option( self::LEGAL_SELLER_NAME, '' ),
-			__( '運営統括責任者', 'okuricart' )      => get_option( self::LEGAL_SELLER_MANAGER, '' ),
-			__( '所在地', 'okuricart' )          => get_option( self::LEGAL_SELLER_ADDRESS, '' ),
-			__( '電話番号', 'okuricart' )         => self::join_phone_hours(),
-			__( 'メールアドレス', 'okuricart' )      => get_option( self::LEGAL_SELLER_EMAIL, '' ),
-			__( '販売価格', 'okuricart' )         => get_option( self::LEGAL_PRICE, self::LEGAL_PRICE_DEFAULT ),
-			__( '商品代金以外の必要料金', 'okuricart' )  => get_option( self::LEGAL_EXTRA_FEES, '' ),
-			__( 'お支払い方法', 'okuricart' )       => get_option( self::LEGAL_PAYMENT_METHODS, '' ),
-			__( 'お支払い時期', 'okuricart' )       => get_option( self::LEGAL_PAYMENT_TIMING, '' ),
-			__( '商品のお届け時期', 'okuricart' )     => get_option( self::LEGAL_DELIVERY_TIMING, '' ),
-			__( '返品・キャンセルについて', 'okuricart' ) => get_option( self::LEGAL_RETURNS, '' ),
-			__( 'その他', 'okuricart' )          => get_option( self::LEGAL_EXTRA, '' ),
+			__( 'Seller', 'okuricart' )                    => get_option( self::LEGAL_SELLER_NAME, '' ),
+			__( 'Responsible manager', 'okuricart' )       => get_option( self::LEGAL_SELLER_MANAGER, '' ),
+			__( 'Address', 'okuricart' )                   => get_option( self::LEGAL_SELLER_ADDRESS, '' ),
+			__( 'Phone number', 'okuricart' )              => self::join_phone_hours(),
+			__( 'Email address', 'okuricart' )             => get_option( self::LEGAL_SELLER_EMAIL, '' ),
+			__( 'Price', 'okuricart' )                     => get_option( self::LEGAL_PRICE, self::LEGAL_PRICE_DEFAULT ),
+			__( 'Additional fees', 'okuricart' )           => get_option( self::LEGAL_EXTRA_FEES, '' ),
+			__( 'Payment methods', 'okuricart' )           => get_option( self::LEGAL_PAYMENT_METHODS, '' ),
+			__( 'Payment timing', 'okuricart' )            => get_option( self::LEGAL_PAYMENT_TIMING, '' ),
+			__( 'Delivery timing', 'okuricart' )           => get_option( self::LEGAL_DELIVERY_TIMING, '' ),
+			__( 'Returns and cancellations', 'okuricart' ) => get_option( self::LEGAL_RETURNS, '' ),
+			__( 'Other', 'okuricart' )                     => get_option( self::LEGAL_EXTRA, '' ),
 		);
 
 		return array_map(
@@ -293,7 +293,7 @@ class Settings {
 			return $phone;
 		}
 		/* translators: 1: phone number, 2: business hours. */
-		return sprintf( __( '%1$s（受付時間: %2$s）', 'okuricart' ), $phone, $hours );
+		return sprintf( __( '%1$s (hours: %2$s)', 'okuricart' ), $phone, $hours );
 	}
 
 	/**

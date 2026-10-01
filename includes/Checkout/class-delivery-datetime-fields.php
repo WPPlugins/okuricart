@@ -119,19 +119,21 @@ class Delivery_DateTime_Fields {
 	}
 
 	/**
-	 * 'Y-m-d' の日付を「10月1日（木）」形式のラベルにする。
+	 * 'Y-m-d' の日付を「Thu, 10/1」形式のラベルにする（ja 訳では「10月1日 (木)」）。
 	 *
 	 * @param \DateTimeInterface $day 日付。
 	 * @return string
 	 */
 	public static function format_date_label( \DateTimeInterface $day ) {
-		$weekdays = array( '日', '月', '火', '水', '木', '金', '土' );
+		global $wp_locale;
+		// 曜日はコアの翻訳（ja なら「水」、en_US なら「Wed」）を使う。
+		$weekday = $wp_locale->get_weekday_abbrev( $wp_locale->get_weekday( (int) $day->format( 'w' ) ) );
 		return sprintf(
-			/* translators: 1: month, 2: day of month, 3: Japanese weekday character. */
-			__( '%1$d月%2$d日（%3$s）', 'okuricart' ),
+			/* translators: 1: month, 2: day of month, 3: abbreviated weekday name. */
+			__( '%3$s, %1$d/%2$d', 'okuricart' ),
 			(int) $day->format( 'n' ),
 			(int) $day->format( 'j' ),
-			$weekdays[ (int) $day->format( 'w' ) ]
+			$weekday
 		);
 	}
 
@@ -156,11 +158,11 @@ class Delivery_DateTime_Fields {
 			Compat::register_checkout_field(
 				array(
 					'id'          => self::FIELD_DATE,
-					'label'       => __( '配達希望日', 'okuricart' ),
+					'label'       => __( 'Preferred delivery date', 'okuricart' ),
 					'location'    => 'order',
 					'type'        => 'select',
 					'required'    => false,
-					'placeholder' => __( '指定なし', 'okuricart' ),
+					'placeholder' => __( 'No preference', 'okuricart' ),
 					'options'     => $options,
 				)
 			);
@@ -178,11 +180,11 @@ class Delivery_DateTime_Fields {
 			Compat::register_checkout_field(
 				array(
 					'id'          => self::FIELD_SLOT,
-					'label'       => __( '配達希望時間帯', 'okuricart' ),
+					'label'       => __( 'Preferred delivery time', 'okuricart' ),
 					'location'    => 'order',
 					'type'        => 'select',
 					'required'    => false,
-					'placeholder' => __( '指定なし', 'okuricart' ),
+					'placeholder' => __( 'No preference', 'okuricart' ),
 					'options'     => $options,
 				)
 			);
@@ -211,23 +213,23 @@ class Delivery_DateTime_Fields {
 		$dates = self::selectable_dates();
 		if ( ! empty( $dates ) ) {
 			$fields['order'][ self::CLASSIC_DATE ] = array(
-				'label'    => __( '配達希望日', 'okuricart' ),
+				'label'    => __( 'Preferred delivery date', 'okuricart' ),
 				'required' => false,
 				'type'     => 'select',
 				'class'    => array( 'form-row-wide', 'okuricart-delivery-date' ),
 				'priority' => self::PRIORITY_DATE,
-				'options'  => array( '' => __( '指定なし', 'okuricart' ) ) + $dates,
+				'options'  => array( '' => __( 'No preference', 'okuricart' ) ) + $dates,
 			);
 		}
 
 		$slots = Settings::delivery_time_slots();
 		if ( ! empty( $slots ) ) {
-			$slot_options = array( '' => __( '指定なし', 'okuricart' ) );
+			$slot_options = array( '' => __( 'No preference', 'okuricart' ) );
 			foreach ( $slots as $slot ) {
 				$slot_options[ $slot ] = $slot;
 			}
 			$fields['order'][ self::CLASSIC_SLOT ] = array(
-				'label'    => __( '配達希望時間帯', 'okuricart' ),
+				'label'    => __( 'Preferred delivery time', 'okuricart' ),
 				'required' => false,
 				'type'     => 'select',
 				'class'    => array( 'form-row-wide', 'okuricart-delivery-time-slot' ),
@@ -252,14 +254,14 @@ class Delivery_DateTime_Fields {
 		if ( isset( $_POST[ self::CLASSIC_DATE ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce が process_checkout() で nonce を検証済み。
 			$date = sanitize_text_field( wp_unslash( $_POST[ self::CLASSIC_DATE ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			if ( '' !== $date && ! self::is_valid_date( $date ) ) {
-				$errors->add( 'validation', __( '選択できない配達希望日です。もう一度お選びください。', 'okuricart' ) );
+				$errors->add( 'validation', __( 'The selected delivery date is not available. Please choose again.', 'okuricart' ) );
 			}
 		}
 
 		if ( isset( $_POST[ self::CLASSIC_SLOT ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			$slot = sanitize_text_field( wp_unslash( $_POST[ self::CLASSIC_SLOT ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			if ( '' !== $slot && ! self::is_valid_slot( $slot ) ) {
-				$errors->add( 'validation', __( '選択できない配達希望時間帯です。もう一度お選びください。', 'okuricart' ) );
+				$errors->add( 'validation', __( 'The selected delivery time is not available. Please choose again.', 'okuricart' ) );
 			}
 		}
 	}
@@ -369,12 +371,12 @@ class Delivery_DateTime_Fields {
 
 		$date = self::get_date_label( $order );
 		if ( '' !== $date ) {
-			$rows[ __( '配達希望日', 'okuricart' ) ] = $date;
+			$rows[ __( 'Preferred delivery date', 'okuricart' ) ] = $date;
 		}
 
 		$slot = self::get_slot( $order );
 		if ( '' !== $slot ) {
-			$rows[ __( '配達希望時間帯', 'okuricart' ) ] = $slot;
+			$rows[ __( 'Preferred delivery time', 'okuricart' ) ] = $slot;
 		}
 
 		return $rows;
@@ -454,7 +456,7 @@ class Delivery_DateTime_Fields {
 		$date = self::get_date_label( $order );
 		if ( '' !== $date ) {
 			$fields['okuricart_delivery_date'] = array(
-				'label' => __( '配達希望日', 'okuricart' ),
+				'label' => __( 'Preferred delivery date', 'okuricart' ),
 				'value' => $date,
 			);
 		}
@@ -462,7 +464,7 @@ class Delivery_DateTime_Fields {
 		$slot = self::get_slot( $order );
 		if ( '' !== $slot ) {
 			$fields['okuricart_delivery_time_slot'] = array(
-				'label' => __( '配達希望時間帯', 'okuricart' ),
+				'label' => __( 'Preferred delivery time', 'okuricart' ),
 				'value' => $slot,
 			);
 		}
@@ -478,8 +480,8 @@ class Delivery_DateTime_Fields {
 		if ( ! is_array( $columns ) ) {
 			$columns = array();
 		}
-		$columns['okuricart_delivery_date']      = __( '配達希望日', 'okuricart' );
-		$columns['okuricart_delivery_time_slot'] = __( '配達希望時間帯', 'okuricart' );
+		$columns['okuricart_delivery_date']      = __( 'Preferred delivery date', 'okuricart' );
+		$columns['okuricart_delivery_time_slot'] = __( 'Preferred delivery time', 'okuricart' );
 		return $columns;
 	}
 

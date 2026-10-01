@@ -59,7 +59,7 @@ add_filter(
 	'plugin_action_links_' . plugin_basename( OKURICART_FILE ),
 	function ( $links ) {
 		$url = admin_url( 'admin.php?page=wc-settings&tab=okuricart' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( '設定', 'okuricart' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'okuricart' ) . '</a>' );
 		return $links;
 	}
 );

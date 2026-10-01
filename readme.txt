@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -93,6 +93,11 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.7.0 =
+* Changed: the plugin's source strings are now in English, so the admin screens and checkout display in English on English-language sites.
+* New: a Japanese translation (languages/okuricart-ja.po / .mo) is bundled and loaded automatically on Japanese sites. It follows the WordPress Japanese translation style guide, so a few labels now use half-width parentheses and spacing (for example "セイ (フリガナ)").
+* Changed: the delivery date label now uses the site language's weekday name (for example "Wed, 1/7" in English, "1月7日 (水)" in Japanese).
+
 = 0.6.0 =
 * Improved: the noshi request now has separate "表書き（のし上）" (title) and "名入れ（のし下）" (name) fields, instead of a single free-text field. Orders placed before this update keep showing their combined text.
 * Improved: the delivery date and time-slot selectors now show "指定なし" (none) as the default option on both block and classic checkout.
@@ -118,6 +123,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.0 =
+Switches the source strings to English and bundles a Japanese translation. Japanese sites keep a Japanese UI; no settings or data changes are needed.
 
 = 0.6.0 =
 Splits the noshi request into separate title/name fields and shows "指定なし" as the default for the delivery date/time selectors. No data migration is needed; older orders keep their existing values.

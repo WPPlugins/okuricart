@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Okuricart
- * Description:       日本のギフト・食品ECのための、壊れず・美しく・設定がラクな日本式チェックアウト（フリガナ・郵便番号→住所自動入力・全国郵便番号データ取込・入力記憶・送料無料バー・のし受付・配達希望日/時間帯・特商法表記）をWooCommerceに追加します。
- * Version:           0.6.0
+ * Description:       Adds a reliable, polished, easy-to-set-up Japanese checkout for gift and food stores to WooCommerce: furigana, postal code to address autofill, nationwide postal code data import, input memory, free shipping bar, noshi requests, preferred delivery date and time, and a Specified Commercial Transactions Act notice.
+ * Version:           0.7.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'OKURICART_VERSION', '0.6.0' );
+define( 'OKURICART_VERSION', '0.7.0' );
 define( 'OKURICART_FILE', __FILE__ );
 define( 'OKURICART_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OKURICART_URL', plugin_dir_url( __FILE__ ) );
@@ -125,6 +125,22 @@ add_action(
 );
 
 /**
+ * 翻訳の読み込み。原文は英語で、日本語訳（languages/okuricart-ja.po/.mo）を同梱する。
+ * translate.wordpress.org の言語パックが入っていればそちらが優先される。
+ * ブロックチェックアウトの欄は woocommerce_init（= WooCommerce の init 優先度0）で登録されるため、
+ * それより前に読み込むよう優先度 -1 にする。
+ */
+add_action(
+	'init',
+	function () {
+		// 同梱の日本語訳はプラグイン内の languages/ にあり、WordPress の自動読み込み（WP_LANG_DIR の言語パックのみ）
+		// では見つからないため明示的に読み込む。
+		load_plugin_textdomain( 'okuricart', false, dirname( plugin_basename( OKURICART_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- 同梱の日本語訳を読み込むため。
+	},
+	-1
+);
+
+/**
  * ブートストラップ。WooCommerce 未有効なら停止（Requires Plugins は WP6.5+ が担保）。
  */
 add_action(
@@ -135,15 +151,12 @@ add_action(
 				'admin_notices',
 				function () {
 					echo '<div class="notice notice-error"><p>'
-					. esc_html__( 'Okuricart には WooCommerce が必要です。', 'okuricart' )
+					. esc_html__( 'Okuricart requires WooCommerce.', 'okuricart' )
 					. '</p></div>';
 				}
 			);
 			return;
 		}
-
-		// 翻訳は WordPress 4.6+ が自動で読み込むため load_plugin_textdomain() は不要
-		// （手動呼び出しはWordPress.orgでdiscouraged。Domain Path/languages に .mo を同梱するのみでよい）。
 
 		// TODO(M0): 残りのモジュールは順次 bootstrap.php から読み込む
 		//   includes/Schema/       … jpcart_* テーブル定義・マイグレーション（R2以降）

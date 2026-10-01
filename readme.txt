@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -20,8 +20,8 @@ Okuricart extends WooCommerce for Japanese online stores (especially gift and fo
 * Postal code to address autofill (uses the postal code data stored on your site, with an optional external API fallback)
 * One-click import of Japan Post's nationwide postal code data from the settings screen, with an optional monthly automatic update
 * Remember input for next time (stored on this device only, no account required, opt-in, off by default)
-* Free-shipping bar ("あと¥○で送料無料" / "¥X more for free shipping") on the cart and checkout, using the free shipping threshold already set in your WooCommerce shipping zones
-* Noshi (gift label) request at checkout: a "のしを希望する" checkbox and a free-text field for the label wording, shown on the order screen, emails and order details
+* Free-shipping bar ("¥X more for free shipping") on the cart and checkout, using the free shipping threshold already set in your WooCommerce shipping zones
+* Noshi (gift label) request at checkout: a "Request noshi" checkbox and a free-text field for the label wording, shown on the order screen, emails and order details
 * Delivery date and time slot request at checkout: the customer picks from dates built from your settings (lead time, selectable window, closed weekdays and specific closed dates), so holidays never appear as options
 * Legal notice helper for Japan: build a "Specified Commercial Transactions Act (特定商取引法に基づく表記)" page from your details via the [okuricart_tokushoho] shortcode, and show the required pre-order confirmation notice (returns/cancellation) at checkout
 * Block checkout (Cart & Checkout Blocks) and classic (shortcode) checkout support, HPOS compatible
@@ -55,12 +55,12 @@ By default nothing is deleted, so your data is kept if you reinstall. If you ena
 From WooCommerce itself. Add a "Free shipping" method to your shipping zone with a minimum order amount, and the bar shows how much more the customer needs to spend, matching WooCommerce's own free-shipping decision (including coupons and tax display). If no such method exists in the zone, nothing is shown. The bar can be turned off under WooCommerce > Settings > Okuricart.
 
 = What does the noshi request do? =
-It adds a "のしを希望する" (request a noshi gift label) checkbox and a free-text field (up to 200 characters) for the label wording to the checkout. The request is saved with the order and shown on the order screen, in order emails and in the customer's order details. It can be turned off for non-gift stores under WooCommerce > Settings > Okuricart. Automatic wording/mizuhiki rules, vertical preview and per-line labels are part of the premium version.
+It adds a "Request noshi" (request a noshi gift label) checkbox and a free-text field (up to 200 characters) for the label wording to the checkout. The request is saved with the order and shown on the order screen, in order emails and in the customer's order details. It can be turned off for non-gift stores under WooCommerce > Settings > Okuricart. Automatic wording/mizuhiki rules, vertical preview and per-line labels are part of the premium version.
 
 = How do I load the nationwide postal code data? =
 The plugin ships with only a small sample of postal codes (16 entries) for testing. Until the full data is loaded, any postal code not found on your site is looked up via the zipcloud external API (see "External services" below).
 
-The easiest way is the built-in importer: go to WooCommerce > Settings > Okuricart and click "全国データを取り込む" (Import nationwide data). It downloads Japan Post's data and imports it in the background (about 120,000 entries), so lookups keep working while it runs. A once-a-month automatic update is on by default and can be turned off there.
+The easiest way is the built-in importer: go to WooCommerce > Settings > Okuricart and click "Import nationwide data". It downloads Japan Post's data and imports it in the background (about 120,000 entries), so lookups keep working while it runs. A once-a-month automatic update is on by default and can be turned off there.
 
 Alternatively, with WP-CLI:
 
@@ -68,7 +68,7 @@ Alternatively, with WP-CLI:
 2. Place the CSV on your server (for example under the plugin's data/private/ directory).
 3. Run: `wp okuricart postal-code import path/to/utf_ken_all.csv` (add `--no-truncate` to append instead of replacing existing data).
 
-After importing, you can turn off the external API fallback under WooCommerce > Settings > Okuricart ("外部APIでの補完").
+After importing, you can turn off the external API fallback under WooCommerce > Settings > Okuricart ("External API fallback").
 
 == Screenshots ==
 
@@ -83,24 +83,28 @@ After importing, you can turn off the external API fallback under WooCommerce > 
 This plugin can connect to the zipcloud postal code API (https://zipcloud.ibsnet.co.jp/) to look up an address when the entered postal code is not found in the postal code data stored on your site.
 
 * What is sent: only the 7-digit postal code the customer entered at checkout (no name, address, or other personal data).
-* When: only when the postal code is not found in the site's own postal code data. This can be turned off under WooCommerce > Settings > Okuricart ("外部APIでの補完").
+* When: only when the postal code is not found in the site's own postal code data. This can be turned off under WooCommerce > Settings > Okuricart ("External API fallback").
 * zipcloud terms of use: https://zipcloud.ibsnet.co.jp/rule/api
 
 This plugin can download the nationwide postal code data file from Japan Post (https://www.post.japanpost.jp/) to fill the on-site postal code database.
 
 * What is sent: a plain HTTP GET request for the public data file (utf_ken_all.zip). No personal data or site information is sent.
-* When: only when you click "全国データを取り込む" under WooCommerce > Settings > Okuricart, and (if "月次自動更新" is on) once a month in the background. Japan Post's site terms: https://www.post.japanpost.jp/zipcode/dl/readme.html
+* When: only when you click "Import nationwide data" under WooCommerce > Settings > Okuricart, and (if "Monthly auto-update" is on) once a month in the background. Japan Post's site terms: https://www.post.japanpost.jp/zipcode/dl/readme.html
 
 == Changelog ==
 
+= 0.7.1 =
+* Fixed: the bundled Japanese translation now follows the WordPress Japanese translation style guide: no spaces around half-width numbers (for example "約12万件"), no middle dots or slashes for lists, no full-width symbols, and consistent long-vowel and wording rules.
+* Changed: the readme now refers to settings and checkout labels by their English names.
+
 = 0.7.0 =
 * Changed: the plugin's source strings are now in English, so the admin screens and checkout display in English on English-language sites.
-* New: a Japanese translation (languages/okuricart-ja.po / .mo) is bundled and loaded automatically on Japanese sites. It follows the WordPress Japanese translation style guide, so a few labels now use half-width parentheses and spacing (for example "セイ (フリガナ)").
+* New: a Japanese translation (languages/okuricart-ja.po / .mo) is bundled and loaded automatically on Japanese sites. It follows the WordPress Japanese translation style guide, so a few labels now use half-width parentheses and spacing (for example "Last name (furigana)" is "セイ (フリガナ)").
 * Changed: the delivery date label now uses the site language's weekday name (for example "Wed, 1/7" in English, "1月7日 (水)" in Japanese).
 
 = 0.6.0 =
-* Improved: the noshi request now has separate "表書き（のし上）" (title) and "名入れ（のし下）" (name) fields, instead of a single free-text field. Orders placed before this update keep showing their combined text.
-* Improved: the delivery date and time-slot selectors now show "指定なし" (none) as the default option on both block and classic checkout.
+* Improved: the noshi request now has separate "Inscription (upper noshi)" and "Name (lower noshi)" fields, instead of a single free-text field. Orders placed before this update keep showing their combined text.
+* Improved: the delivery date and time-slot selectors now show "No preference" as the default option on both block and classic checkout.
 
 = 0.5.0 =
 * New: Specified Commercial Transactions Act (特定商取引法に基づく表記) helper. Enter your business details under WooCommerce > Settings > Okuricart and the [okuricart_tokushoho] shortcode renders them as a table (a one-click button also creates a page containing it). The page always reflects your current settings.
@@ -115,7 +119,7 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 = 0.2.0 =
 * New: import Japan Post's nationwide postal code data from WooCommerce > Settings > Okuricart (background job, atomic table swap), with an optional monthly automatic update.
-* New: free-shipping bar "あと¥○で送料無料" on the cart and checkout (block and classic), driven by the free shipping threshold of the matching WooCommerce shipping zone.
+* New: free-shipping bar ("¥X more for free shipping") on the cart and checkout (block and classic), driven by the free shipping threshold of the matching WooCommerce shipping zone.
 * New: noshi (gift label) request at checkout (block and classic): checkbox plus free-text wording, shown on the admin order screen, order emails and order details.
 * Note: the Freemius SDK is not bundled in the free version.
 
@@ -124,11 +128,14 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Upgrade Notice ==
 
+= 0.7.1 =
+Japanese translation style fixes only. No settings or data changes are needed.
+
 = 0.7.0 =
 Switches the source strings to English and bundles a Japanese translation. Japanese sites keep a Japanese UI; no settings or data changes are needed.
 
 = 0.6.0 =
-Splits the noshi request into separate title/name fields and shows "指定なし" as the default for the delivery date/time selectors. No data migration is needed; older orders keep their existing values.
+Splits the noshi request into separate title/name fields and shows "No preference" as the default for the delivery date/time selectors. No data migration is needed; older orders keep their existing values.
 
 = 0.5.0 =
 Adds a Specified Commercial Transactions Act (特定商取引法に基づく表記) page helper and an optional pre-order confirmation notice at checkout. No data migration is needed; the checkout notice is off by default.

@@ -1,10 +1,10 @@
-=== Okuricart ===
+=== Okuricart – Japanese Checkout for WooCommerce ===
 Contributors: tshuto
 Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.1
+Stable tag: 0.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -93,6 +93,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.7.2 =
+* Changed: the plugin's display name is now "Okuricart – Japanese Checkout for WooCommerce" so it is easier to find. The plugin slug, settings and data are unchanged.
+
 = 0.7.1 =
 * Fixed: the bundled Japanese translation now follows the WordPress Japanese translation style guide: no spaces around half-width numbers (for example "約12万件"), no middle dots or slashes for lists, no full-width symbols, and consistent long-vowel and wording rules.
 * Changed: the readme now refers to settings and checkout labels by their English names.
@@ -127,6 +130,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.2 =
+Display name change only. No settings or data changes are needed.
 
 = 0.7.1 =
 Japanese translation style fixes only. No settings or data changes are needed.

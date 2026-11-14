@@ -20,6 +20,7 @@ require_once OKURICART_DIR . 'includes/Checkout/class-input-memory.php';
 require_once OKURICART_DIR . 'includes/Checkout/class-delivery-datetime-fields.php';
 
 require_once OKURICART_DIR . 'includes/Admin/class-postal-import-job.php';
+require_once OKURICART_DIR . 'includes/Admin/class-japanized-overlap.php';
 require_once OKURICART_DIR . 'includes/Shipping/class-free-shipping-bar.php';
 require_once OKURICART_DIR . 'includes/Noshi/class-noshi-request-fields.php';
 require_once OKURICART_DIR . 'includes/Legal/class-legal-pages.php';
@@ -31,6 +32,7 @@ require_once OKURICART_DIR . 'includes/Legal/class-legal-pages.php';
 \Okuricart\Checkout\Postal_Code_Rest_Controller::init();
 \Okuricart\Checkout\Input_Memory::init();
 \Okuricart\Admin\Postal_Import_Job::init();
+\Okuricart\Admin\Japanized_Overlap::init();
 \Okuricart\Shipping\Free_Shipping_Bar::init();
 \Okuricart\Legal\Legal_Pages::init();
 

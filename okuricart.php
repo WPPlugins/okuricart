@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Okuricart – Japanese Checkout for WooCommerce
  * Description:       Adds a reliable, polished, easy-to-set-up Japanese checkout for gift and food stores to WooCommerce: furigana, postal code to address autofill, nationwide postal code data import, input memory, free shipping bar, noshi requests, preferred delivery date and time, and a Specified Commercial Transactions Act notice.
- * Version:           0.7.2
+ * Version:           0.7.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'OKURICART_VERSION', '0.7.2' );
+define( 'OKURICART_VERSION', '0.7.3' );
 define( 'OKURICART_FILE', __FILE__ );
 define( 'OKURICART_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OKURICART_URL', plugin_dir_url( __FILE__ ) );
@@ -126,19 +126,35 @@ add_action(
 
 /**
  * 翻訳の読み込み。原文は英語で、日本語訳（languages/okuricart-ja.po/.mo）を同梱する。
- * translate.wordpress.org の言語パックが入っていればそちらが優先される。
+ *
+ * 1. translate.wordpress.org の言語パック（wp-content/languages/plugins/）があればそれを先に読む
+ *    （翻訳チームが承認した訳を優先する）。
+ * 2. 続けて同梱の訳も読む。WordPress 6.5 以降は同じテキストドメインに複数の訳ファイルを読み込むと
+ *    先に読んだものから順に探すため、言語パックにまだ無い文（新しい版で増えた文）だけが同梱の訳で補われる。
+ *    言語パックだけを読むと、翻訳の承認が済むまで新しい文が英語のまま出てしまう（0.7.3 で確認）。
+ *
  * ブロックチェックアウトの欄は woocommerce_init（= WooCommerce の init 優先度0）で登録されるため、
  * それより前に読み込むよう優先度 -1 にする。
  */
-add_action(
-	'init',
-	function () {
-		// 同梱の日本語訳はプラグイン内の languages/ にあり、WordPress の自動読み込み（WP_LANG_DIR の言語パックのみ）
-		// では見つからないため明示的に読み込む。
-		load_plugin_textdomain( 'okuricart', false, dirname( plugin_basename( OKURICART_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- 同梱の日本語訳を読み込むため。
-	},
-	-1
-);
+function okuricart_load_textdomain( $locale = '' ) {
+	if ( ! is_string( $locale ) || '' === $locale ) {
+		$locale = determine_locale();
+	}
+	/** This filter is documented in wp-includes/l10n.php */
+	$locale = apply_filters( 'plugin_locale', $locale, 'okuricart' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress コアのフィルタ。
+
+	// WordPress 6.7 以降の「必要になったときに読む」仕組み向けに、同梱の訳の場所を登録しておく。
+	load_plugin_textdomain( 'okuricart', false, dirname( plugin_basename( OKURICART_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- 同梱の日本語訳を読み込むため。
+
+	// 言語パック → 同梱の訳 の順に読む（先に読んだ方が優先。無いファイルは読み飛ばされる）。
+	// load_textdomain() は .l10n.php があればそちらを使い、同じファイルの二重読み込みもしない。
+	foreach ( array( WP_LANG_DIR . '/plugins', OKURICART_DIR . 'languages' ) as $okuricart_lang_dir ) {
+		load_textdomain( 'okuricart', $okuricart_lang_dir . '/okuricart-' . $locale . '.mo', $locale );
+	}
+}
+add_action( 'init', 'okuricart_load_textdomain', -1 );
+// 表示言語の切り替え（注文メールを顧客の言語で送るとき等）で訳が外されたら、同じ順で読み直す。
+add_action( 'change_locale', 'okuricart_load_textdomain' );
 
 /**
  * ブートストラップ。WooCommerce 未有効なら停止（Requires Plugins は WP6.5+ が担保）。

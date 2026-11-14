@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.2
+Stable tag: 0.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -47,6 +47,9 @@ Yes. The Japanese-style fields (furigana, postal code autofill, input memory, fr
 
 = How is the furigana (kana reading) generated? =
 As the customer types their name in kanji, the reading typed before IME conversion is captured on the device and filled into the furigana fields as katakana. No dictionary or external service is used, and the customer can edit the furigana. This can be turned off under WooCommerce > Settings > Okuricart.
+
+= Can I use it together with Japanized for WooCommerce? =
+Yes. If both plugins have furigana (Japanized's "Name (yomigana)") or the preferred delivery date turned on, the checkout shows two sets of those fields. Turn the feature on in only one of the plugins. When both are on, the Okuricart settings screen shows a notice telling you which feature overlaps.
 
 = What happens to my data when I uninstall the plugin? =
 By default nothing is deleted, so your data is kept if you reinstall. If you enable "delete data on uninstall" under WooCommerce > Settings > Okuricart, the plugin's tables and settings are removed when the plugin is deleted.
@@ -93,6 +96,10 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.7.3 =
+* New: if Japanized for WooCommerce is also active and its "Name (yomigana)" or delivery date feature is on while the same Okuricart feature is on, the Okuricart settings screen now shows a notice that two sets of fields appear at checkout, and which setting to turn off. Okuricart never changes your settings on its own.
+* Fixed: when a translation from translate.wordpress.org is installed, strings it does not cover yet (for example ones added in a new version) now fall back to the bundled Japanese translation instead of showing in English. Approved translations from translate.wordpress.org still take priority.
+
 = 0.7.2 =
 * Changed: the plugin's display name is now "Okuricart – Japanese Checkout for WooCommerce" so it is easier to find. The plugin slug, settings and data are unchanged.
 
@@ -130,6 +137,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.3 =
+Adds a notice on the settings screen when Japanized for WooCommerce shows the same furigana or delivery date fields. No settings or data changes are needed.
 
 = 0.7.2 =
 Display name change only. No settings or data changes are needed.

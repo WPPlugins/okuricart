@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Okuricart – Japanese Checkout for WooCommerce 0.7.2\n"
+"Project-Id-Version: Okuricart – Japanese Checkout for WooCommerce 0.7.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/okuricart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -694,4 +694,24 @@ msgstr ""
 
 #: okuricart.php:154
 msgid "Okuricart requires WooCommerce."
+msgstr ""
+
+#. translators: %s: Okuricart setting label "Furigana fields".
+#: includes/Admin/class-japanized-overlap.php:142
+#, php-format
+msgid "Furigana: Japanized's \"Name (yomigana)\" and Okuricart's furigana fields are both on, so two sets of furigana fields appear. To keep Japanized's, turn off \"%s\" below."
+msgstr ""
+
+#. translators: %s: Okuricart setting label "Delivery date and time fields".
+#: includes/Admin/class-japanized-overlap.php:147
+#, php-format
+msgid "Preferred delivery date: the delivery date fields of both Japanized and Okuricart are on, so \"Preferred delivery date\" appears twice. To keep Japanized's, turn off \"%s\" below."
+msgstr ""
+
+#: includes/Admin/class-japanized-overlap.php:169
+msgid "Okuricart and Japanized for WooCommerce are adding the same fields to the checkout."
+msgstr ""
+
+#: includes/Admin/class-japanized-overlap.php:177
+msgid "Turn one of them off. To keep Okuricart's, turn the feature off in the Japanized for WooCommerce settings instead."
 msgstr ""

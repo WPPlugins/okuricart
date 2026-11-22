@@ -110,13 +110,14 @@ class Free_Shipping_Bar {
 	private static function qualifying_total( $method ) {
 		$cart = WC()->cart;
 
-		$total = ( 'incl' === $cart->tax_display_cart )
-			? (float) $cart->get_displayed_subtotal()
-			: (float) $cart->get_displayed_subtotal() - (float) $cart->get_discount_tax();
+		// WC_Cart の非推奨プロパティ tax_display_cart は使わない（WooCommerce 4.4 で非推奨）。Store API の通信中に
+		// 読むと WooCommerce が非推奨の警告を記録し、WordPress Playground（Live Preview）ではその通信が
+		// 失敗して「サーバーから正しい応答がありませんでした」が出ていた（0.7.4 で修正）。
+		$total = (float) $cart->get_displayed_subtotal();
 
 		if ( 'no' === $method->ignore_discounts ) {
 			$total = $total - (float) $cart->get_discount_total();
-			if ( 'incl' === $cart->tax_display_cart ) {
+			if ( $cart->display_prices_including_tax() ) {
 				$total = $total - (float) $cart->get_discount_tax();
 			}
 		}

@@ -4,25 +4,27 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.3
+Stable tag: 0.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
-WC tested up to: 11.2
+WC tested up to: 11.3
 
-Japanese-style WooCommerce checkout: furigana, postal code autofill, input memory, free-shipping bar, noshi and delivery date/time.
+Japanese-style WooCommerce checkout: furigana, postal code autofill, input memory, free-shipping bar, noshi gift labels and delivery date/time.
 
 == Description ==
 
-Okuricart extends WooCommerce for Japanese online stores (especially gift and food shops) with Japan-specific checkout features. The free version provides a reliable, well-designed "Japanese-style checkout".
+Okuricart extends WooCommerce for Japanese online stores (especially gift and food shops) with Japan-specific checkout features, including orders for seasonal gifts such as oseibo (year-end gifts) and ochugen (summer gifts). The free version provides a reliable, well-designed "Japanese-style checkout".
+
+Try it first: click "Live Preview" on this page to open a sample Japanese store in your browser and try the checkout with furigana, noshi and delivery date fields. No installation needed.
 
 * Furigana (kana reading) fields, placed right after the name, auto-generated from the kanji as the customer types and fully editable
 * Postal code to address autofill (uses the postal code data stored on your site, with an optional external API fallback)
 * One-click import of Japan Post's nationwide postal code data from the settings screen, with an optional monthly automatic update
 * Remember input for next time (stored on this device only, no account required, opt-in, off by default)
 * Free-shipping bar ("¥X more for free shipping") on the cart and checkout, using the free shipping threshold already set in your WooCommerce shipping zones
-* Noshi (gift label) request at checkout: a "Request noshi" checkbox and a free-text field for the label wording, shown on the order screen, emails and order details
-* Delivery date and time slot request at checkout: the customer picks from dates built from your settings (lead time, selectable window, closed weekdays and specific closed dates), so holidays never appear as options
+* Noshi request at checkout for a gift wrapping label (noshi / 熨斗): a "Request noshi" checkbox with two fields, the inscription (upper noshi) and the name (lower noshi), shown on the order screen, emails and order details
+* Delivery date and time slot request at checkout: the customer picks from dates built from your settings (lead time, selectable window, closed weekdays and specific closed dates, for example year-end and New Year holidays), so holidays never appear as options
 * Legal notice helper for Japan: build a "Specified Commercial Transactions Act (特定商取引法に基づく表記)" page from your details via the [okuricart_tokushoho] shortcode, and show the required pre-order confirmation notice (returns/cancellation) at checkout
 * Block checkout (Cart & Checkout Blocks) and classic (shortcode) checkout support, HPOS compatible
 
@@ -58,7 +60,10 @@ By default nothing is deleted, so your data is kept if you reinstall. If you ena
 From WooCommerce itself. Add a "Free shipping" method to your shipping zone with a minimum order amount, and the bar shows how much more the customer needs to spend, matching WooCommerce's own free-shipping decision (including coupons and tax display). If no such method exists in the zone, nothing is shown. The bar can be turned off under WooCommerce > Settings > Okuricart.
 
 = What does the noshi request do? =
-It adds a "Request noshi" (request a noshi gift label) checkbox and a free-text field (up to 200 characters) for the label wording to the checkout. The request is saved with the order and shown on the order screen, in order emails and in the customer's order details. It can be turned off for non-gift stores under WooCommerce > Settings > Okuricart. Automatic wording/mizuhiki rules, vertical preview and per-line labels are part of the premium version.
+It adds a "Request noshi" (request a noshi gift label) checkbox and two fields to the checkout: "Inscription (upper noshi)" for the wording above the ribbon, and "Name (lower noshi)" for the name below it (up to 200 characters each). The request is saved with the order and shown on the order screen, in order emails and in the customer's order details. It can be turned off for non-gift stores under WooCommerce > Settings > Okuricart. Automatic wording/mizuhiki rules, vertical preview and per-line labels are part of the premium version.
+
+= Can I use it for oseibo and ochugen (seasonal gift) orders? =
+Yes. With the noshi request turned on, customers can ask for a noshi with an inscription (for example 御歳暮) and a name. In the delivery date settings you can exclude closed days such as the year-end and New Year holidays, so they never appear as options. The noshi request and the preferred delivery date and time are shown on the order screen, in order emails and in the customer's order details.
 
 = How do I load the nationwide postal code data? =
 The plugin ships with only a small sample of postal codes (16 entries) for testing. Until the full data is loaded, any postal code not found on your site is looked up via the zipcloud external API (see "External services" below).
@@ -95,6 +100,11 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * When: only when you click "Import nationwide data" under WooCommerce > Settings > Okuricart, and (if "Monthly auto-update" is on) once a month in the background. Japan Post's site terms: https://www.post.japanpost.jp/zipcode/dl/readme.html
 
 == Changelog ==
+
+= 0.7.4 =
+* Fixed: on the block checkout, an error ("Could not get a valid response from the server.") could appear every time the postal code field was left, in environments such as WordPress Playground (Live Preview). The free-shipping bar read a cart property that WooCommerce has deprecated since 4.4; it now uses the current method. Normal stores were not affected beyond a deprecation entry in the PHP error log.
+* Changed: the free-shipping bar now calculates the qualifying amount exactly like WooCommerce's own free shipping method (coupon tax is subtracted only when prices are shown including tax).
+* Tested with WooCommerce 11.3.
 
 = 0.7.3 =
 * New: if Japanized for WooCommerce is also active and its "Name (yomigana)" or delivery date feature is on while the same Okuricart feature is on, the Okuricart settings screen now shows a notice that two sets of fields appear at checkout, and which setting to turn off. Okuricart never changes your settings on its own.
@@ -137,6 +147,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.4 =
+Fixes an error message that could appear after entering a postal code on the block checkout (seen in Live Preview). No settings or data changes are needed.
 
 = 0.7.3 =
 Adds a notice on the settings screen when Japanized for WooCommerce shows the same furigana or delivery date fields. No settings or data changes are needed.

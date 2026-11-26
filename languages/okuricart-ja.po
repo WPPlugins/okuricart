@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Okuricart – Japanese Checkout for WooCommerce 0.7.4\n"
+"Project-Id-Version: Okuricart – Japanese Checkout for WooCommerce 0.7.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/okuricart\n"
 "POT-Creation-Date: 2026-10-03T20:08:41+00:00\n"
 "PO-Revision-Date: 2026-10-03 20:08+0000\n"

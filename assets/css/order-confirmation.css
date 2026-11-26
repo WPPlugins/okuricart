@@ -1,0 +1,17 @@
+/*
+ * 注文確認ブロック（注文完了画面）の「追加情報」表の、スマホ幅での表示崩れを直す。
+ *
+ * WooCommerce 11.3 までの本体 CSS は、住所ブロックと共用の
+ * `.wc-block-components-additional-fields-list dt, dd { display: inline }` を持ち、
+ * 「追加情報」ブロックは PC 幅では dl を grid にしてこれを打ち消しているが、
+ * 768px 以下では dl を block にするだけで dt/dd の display を戻していない。
+ * その結果ラベルと値が1行に詰まり、dd の下罫線が値の上を横切って取り消し線のように見える。
+ * ここでは「追加情報」ブロック内の dt/dd だけを縦積みに戻す（住所ブロック内のフリガナ表示は対象外）。
+ * セレクタに dl を含めて本体より詳細度を上げ、読み込み順に依存しないようにする。
+ */
+@media screen and (max-width: 768px) {
+	.wc-block-order-confirmation-additional-fields dl.wc-block-components-additional-fields-list dt,
+	.wc-block-order-confirmation-additional-fields dl.wc-block-components-additional-fields-list dd {
+		display: block;
+	}
+}

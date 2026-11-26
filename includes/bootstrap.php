@@ -95,6 +95,25 @@ add_action(
 	}
 );
 
+// 注文完了画面（注文確認ブロック）の「追加情報」表が、スマホ幅でラベルと値が1行に詰まり
+// 罫線が値に重なって見える WooCommerce 本体（11.3 時点）の CSS 不具合を、小さな上書きで直す。
+// のし・配達希望日時はこの表に出るため、利用者には Okuricart の不具合に見える。詳細は CSS 内のコメント。
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! function_exists( 'is_order_received_page' ) || ! is_order_received_page() ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'okuricart-order-confirmation',
+			OKURICART_URL . 'assets/css/order-confirmation.css',
+			array(),
+			OKURICART_VERSION
+		);
+	}
+);
+
 // 注文が完全に削除される直前に、紐づく jpcart_shipping_group / jpcart_order_item_link も削除する。
 // `woocommerce_before_delete_order`（削除前・$orderを引数に渡す）を使うことで、注文がまだ存在する
 // うちに確実にクリーンアップできる。削除後フック（woocommerce_delete_order）で wc_get_order すると、

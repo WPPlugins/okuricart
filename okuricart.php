@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Okuricart – Japanese Checkout for WooCommerce
  * Description:       Adds a reliable, polished, easy-to-set-up Japanese checkout for gift and food stores to WooCommerce: furigana, postal code to address autofill, nationwide postal code data import, input memory, free shipping bar, noshi requests, preferred delivery date and time, and a Specified Commercial Transactions Act notice.
- * Version:           0.7.5
+ * Version:           0.7.6
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -14,16 +14,15 @@
  * Text Domain:       okuricart
  * Domain Path:       /languages
  *
- * ⚠ 旧ブランド名「Todoke」は todoke®（アローリンク）との商標衝突懸念（区分9/35）があったため
- * 「Okuru Cart」（chore/rename-okuru-cart）を経て「Okuricart」へ改称（chore/rename-okuricart）。今後も名称変更の可能性に備え、
- * 名称・スラッグ・テキストドメインは一箇所で定義し差し替え可能な状態を維持すること。
+ * 注意: このプラグインは過去に名称を変えている（Todoke → Okuru Cart → Okuricart）。今後も変わる可能性に備え、
+ * 名称・スラッグ・テキストドメインは一箇所で定義し、差し替えられる状態を保つこと。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'OKURICART_VERSION', '0.7.5' );
+define( 'OKURICART_VERSION', '0.7.6' );
 define( 'OKURICART_FILE', __FILE__ );
 define( 'OKURICART_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OKURICART_URL', plugin_dir_url( __FILE__ ) );

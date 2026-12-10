@@ -2,9 +2,9 @@
 Contributors: tshuto
 Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.7.5
+Stable tag: 0.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -101,6 +101,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 
 == Changelog ==
 
+= 0.7.6 =
+* Tested with WordPress 7.2 and PHP 8.6. No changes to features, settings or data.
+
 = 0.7.5 =
 * Fixed: on the block order confirmation page ("Thank you" page), the "Additional information" table that lists the noshi request and the preferred delivery date and time was squeezed onto single lines on phones (widths up to 768px), with the row border drawn across the value like a strikethrough and no padding. This comes from a WooCommerce stylesheet rule (confirmed in 11.3); the plugin now adds a small style override on that page only. Desktop layout is unchanged.
 * Changed: the plugin description now mentions oseibo and ochugen in Japanese (お歳暮 / お中元) so stores searching in Japanese can find it.
@@ -151,6 +154,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.6 =
+Confirms compatibility with WordPress 7.2. No settings or data changes are needed.
 
 = 0.7.5 =
 Fixes the squeezed "Additional information" table (noshi, delivery date) on the order confirmation page on phones. No settings or data changes are needed.

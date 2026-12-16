@@ -3,6 +3,7 @@
 
 	var CONFIG = window.okuricartPostalCode || {};
 	var cache = {};
+	var pending = {}; // 応答待ちの郵便番号 => コールバックの配列。
 
 	// 全角数字・全角ハイフン類を半角にする（例: １５０－０００１ → 150-0001）。
 	function toHalfWidth( str ) {
@@ -28,17 +29,36 @@
 			return;
 		}
 
+		// 同じ郵便番号の検索が応答待ちなら、新しく問い合わせずにその応答へ相乗りする。
+		// ブロックチェックアウトでは「お届け先」と「請求先」が同時に同じ番号になるため、
+		// これが無いと1回の入力で同じ番号の問い合わせが2回飛ぶ。
+		if ( pending[ zip ] ) {
+			pending[ zip ].push( cb );
+			return;
+		}
+		pending[ zip ] = [ cb ];
+
+		function finish( candidates, keep ) {
+			var callbacks = pending[ zip ] || [];
+			delete pending[ zip ];
+			if ( keep ) {
+				cache[ zip ] = candidates;
+			}
+			callbacks.forEach( function ( callback ) {
+				callback( candidates );
+			} );
+		}
+
 		fetch( CONFIG.restUrl + zip )
 			.then( function ( res ) {
 				return res.ok ? res.json() : { candidates: [] };
 			} )
 			.then( function ( data ) {
-				var candidates = data && data.candidates ? data.candidates : [];
-				cache[ zip ] = candidates;
-				cb( candidates );
+				finish( data && data.candidates ? data.candidates : [], true );
 			} )
 			.catch( function () {
-				cb( [] );
+				// 通信エラーは覚えない（次の入力でもう一度問い合わせる）。
+				finish( [], false );
 			} );
 	}
 

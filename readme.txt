@@ -4,7 +4,7 @@ Tags: woocommerce, japan, checkout, furigana, postal-code
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.7.6
+Stable tag: 0.7.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.9
@@ -65,6 +65,9 @@ It adds a "Request noshi" (request a noshi gift label) checkbox and two fields t
 = Can I use it for oseibo (お歳暮) and ochugen (お中元) seasonal gift orders? =
 Yes. With the noshi request turned on, customers can ask for a noshi with an inscription (for example 御歳暮 for oseibo) and a name. In the delivery date settings you can exclude closed days such as the year-end and New Year holidays, so they never appear as options. The noshi request and the preferred delivery date and time are shown on the order screen, in order emails and in the customer's order details.
 
+= How do I close delivery dates over the year-end and New Year holidays? =
+Go to WooCommerce > Settings > Okuricart and find "Closed dates" under "Preferred delivery date and time". Enter one date per line in YYYY-MM-DD format, for example 2026-12-30, 2026-12-31, 2027-01-01, 2027-01-02 and 2027-01-03. Those days are removed from the delivery date choices at checkout. Weekly closed days are set separately with the weekday checkboxes. "Lead days" counts calendar days, so if you stop shipping before the holidays, raise it for that period and set it back afterwards.
+
 = How do I load the nationwide postal code data? =
 The plugin ships with only a small sample of postal codes (16 entries) for testing. Until the full data is loaded, any postal code not found on your site is looked up via the zipcloud external API (see "External services" below).
 
@@ -100,6 +103,10 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * When: only when you click "Import nationwide data" under WooCommerce > Settings > Okuricart, and (if "Monthly auto-update" is on) once a month in the background. Japan Post's site terms: https://www.post.japanpost.jp/zipcode/dl/readme.html
 
 == Changelog ==
+
+= 0.7.7 =
+* Improved: postal code autofill on the block checkout now sends one lookup instead of two when the shipping and billing addresses share the same postal code.
+* Added: an FAQ entry on closing delivery dates over the year-end and New Year holidays.
 
 = 0.7.6 =
 * Tested with WordPress 7.2 and PHP 8.6. No changes to features, settings or data.
@@ -154,6 +161,9 @@ This plugin can download the nationwide postal code data file from Japan Post (h
 * Initial release: Japanese-style checkout (furigana with auto-generation, postal code to address autofill, input memory), for both block and classic checkout.
 
 == Upgrade Notice ==
+
+= 0.7.7 =
+Postal code autofill sends fewer requests on the block checkout. No settings or data changes are needed.
 
 = 0.7.6 =
 Confirms compatibility with WordPress 7.2. No settings or data changes are needed.
